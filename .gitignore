@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+
+# Test/cache files
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw and generated data
+data/raw/
+data/curated/
+data/analytical/
+data/streaming/
+
+# Generated outputs
+outputs/
+
+# Spark temporary files
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Local logs
+*.log

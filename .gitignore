@@ -17,8 +17,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Raw and generated data
+# Local source and generated data
 data/raw/
+data/reference/
 data/curated/
 data/analytical/
 data/streaming/

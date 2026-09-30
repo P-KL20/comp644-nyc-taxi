@@ -4,7 +4,6 @@ import json
 import os
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
 from pyspark.sql import SparkSession
@@ -49,7 +48,7 @@ def main():
 
     spark = (
         SparkSession.builder
-        .appName("COMP644-Phase1-Raw-Audit")
+        .appName("COMP644-Raw-Audit")
         .master("local[*]")
         .getOrCreate()
     )
@@ -68,7 +67,7 @@ def main():
     total_bytes = 0
 
     print("=" * 72)
-    print("COMP 644 - Phase 1 Raw Data Audit")
+    print("COMP 644 - Raw Data Audit")
     print("=" * 72)
 
     for index, path in enumerate(parquet_files, start=1):
@@ -191,15 +190,7 @@ def main():
         encoding="utf-8",
     ) as file:
 
-        generated = datetime.now(
-            timezone.utc
-        ).isoformat()
-
-        file.write("# Phase 1 Raw Schema Audit\n\n")
-
-        file.write(
-            f"Generated (UTC): {generated}\n\n"
-        )
+        file.write("# Raw Schema Audit\n\n")
 
         file.write("## Raw Dataset Summary\n\n")
         file.write(

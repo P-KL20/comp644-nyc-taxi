@@ -1,6 +1,4 @@
-# Phase 1 Raw Schema Audit
-
-Generated (UTC): 2026-09-30T22:24:42.940759+00:00
+# Raw Schema Audit
 
 ## Raw Dataset Summary
 

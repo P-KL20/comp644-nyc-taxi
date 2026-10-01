@@ -9,7 +9,9 @@ COMP 644 – Big Data
 
 ## Problem
 
-Taxi pickup activity and trip travel times vary across time and location in New York City. This project uses large-scale NYC Yellow Taxi trip records to analyze temporal and spatial patterns in observed taxi pickup activity and trip duration.
+Taxi pickup activity and trip travel times vary across time and location in New York City.
+
+This project uses large-scale NYC Yellow Taxi trip records to analyze temporal and spatial patterns in observed taxi pickup activity and trip duration.
 
 ## Research Question
 
@@ -25,17 +27,17 @@ How do time and pickup location relate to observed Yellow Taxi pickup demand and
 - Streaming: Spark Structured Streaming simulation
 - Machine learning:
   - K-Means clustering
-  - Historical demand baseline
+  - historical demand baseline
   - Linear Regression
   - Random Forest Regression
 - Visualization: static analytical figures and a lightweight dashboard
 - Weather enrichment: optional/future work after the core pipeline is complete
 
+The project uses the term **demand** operationally to mean observed recorded Yellow Taxi pickups rather than total latent or unmet transportation demand.
+
 ## Architecture
 
-TBD — the final architecture diagram will be added after the major pipeline components are implemented and verified.
-
-The planned high-level architecture is:
+The current high-level architecture is:
 
 ```text
 NYC TLC Yellow Taxi Parquet
@@ -50,30 +52,46 @@ Data Quality Validation
         ↓
 Cleaning / Standardization
         ↓
+Partitioned Curated Parquet
+        ↓
 Feature Engineering
         ↓
 Taxi Zone Enrichment
-        ↓
-Partitioned Curated Parquet
         ↓
 Analytical Datasets
         ↓
 EDA / Travel-Time Analysis / Machine Learning
 ```
 
-A separate Spark Structured Streaming branch will later reuse compatible validation and transformation logic on a historical subset emitted incrementally as simulated arriving data.
+A separate later branch of the project will use Spark Structured Streaming with a historical subset emitted incrementally to simulate arriving taxi events.
+
+The final architecture diagram will be added after the major analytical, modeling, and streaming components are implemented and verified.
 
 ## Dataset
 
-Primary dataset: NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records.
+Primary dataset:
 
-Project period: 2023–2025.
+> NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records
 
-Raw format: Monthly Parquet files.
+Project period:
 
-Raw file count: 36 monthly Yellow Taxi files.
+```text
+January 2023 through December 2025
+```
 
-Supporting data:
+Raw format:
+
+```text
+Monthly Parquet
+```
+
+Raw file count:
+
+```text
+36
+```
+
+Supporting reference data:
 
 - NYC TLC Taxi Zone lookup CSV
 - NYC TLC Taxi Zone geographic shapefile
@@ -82,27 +100,26 @@ Raw-data grain:
 
 > One row represents one recorded Yellow Taxi trip.
 
-The Phase 1 schema audit found three distinct raw schema variants:
+Phase 1 found three raw schema variants:
 
 1. January 2023
 2. February 2023 through December 2024
 3. January 2025 through December 2025
 
-Important Phase 1 schema observations include:
+Important schema differences included:
 
 - January 2023 contains several numeric fields with different raw Spark types from later files.
 - January 2023 uses `airport_fee`, while later raw schemas use `Airport_fee`.
-- 2025 contains an additional `cbd_congestion_fee` field.
-- Raw schema differences are documented but are not standardized during Phase 1.
+- 2025 contains the additional `cbd_congestion_fee` field.
 
-The complete schema details are documented in:
+Phase 2 now standardizes these differences into one canonical curated schema while preserving the original raw files unchanged.
+
+Detailed schema information is documented in:
 
 ```text
 docs/schema_audit.md
 docs/data_dictionary.md
 ```
-
-Canonical schema harmonization and cleaning decisions will be performed during Phase 2.
 
 ## Data Volume
 
@@ -111,7 +128,7 @@ Phase 1 verified the following raw-data inventory:
 - Yellow Taxi monthly files: 36
 - Raw period: January 2023 through December 2025
 - Raw size: 2,158,718,630 bytes
-- Human-readable raw size reported by `du -sh`: approximately 2.1 GB
+- Human-readable raw size: approximately 2.1 GB
 - Raw trip rows: 128,202,548
 - Distinct raw schema variants: 3
 - Taxi Zone lookup rows: 265
@@ -123,21 +140,19 @@ Raw Yellow Taxi column counts:
 - February 2023 through December 2024: 19 columns
 - January 2025 through December 2025: 20 columns
 
-Although the 2023–2024 files each contain 19 columns, January 2023 differs from the later 19-column files in several raw data types and in the capitalization of the airport-fee field.
+Although the 2023-2024 files each contain 19 columns, January 2023 differs from the later 19-column files in several raw data types and the capitalization of the airport-fee field.
 
-The complete monthly inventory is stored in:
+Phase 2 verified:
 
-```text
-docs/data_manifest.csv
-```
+- rows before exact deduplication: 128,202,548
+- curated rows after exact deduplication: 128,202,541
+- exact duplicates removed: 7
+- demand-eligible rows: 128,202,394
+- travel-time-eligible rows: 124,713,271
+- rows containing at least one tracked quality issue: 3,490,395
+- curated year/month partitions: 36
 
-The complete raw schema audit is stored in:
-
-```text
-docs/schema_audit.md
-```
-
-These values were measured from the acquired project data during Phase 1 rather than estimated in advance.
+These values were produced by the actual project pipeline rather than estimated in advance.
 
 ## Project Structure
 
@@ -157,6 +172,7 @@ comp644-nyc-taxi/
 │   │       └── 2025/
 │   ├── reference/
 │   ├── curated/
+│   │   └── trips/
 │   ├── analytical/
 │   └── streaming/
 │       ├── staging/
@@ -212,12 +228,16 @@ comp644-nyc-taxi/
     ├── data_dictionary.md
     ├── schema_audit.md
     ├── cleaning_decisions.md
+    ├── phase2_quality_profile.csv
+    ├── phase2_monthly_counts.csv
     ├── experiment_log.md
     ├── decision_log.md
     ├── contribution_log.md
     ├── peer_contribution_summary.md
     └── references.md
 ```
+
+Placeholder files for later phases should not be interpreted as implemented functionality.
 
 ## Environment Requirements
 
@@ -240,7 +260,7 @@ git clone https://github.com/P-KL20/comp644-nyc-taxi.git
 cd comp644-nyc-taxi
 ```
 
-### 2. Install or Synchronize Python Dependencies
+### 2. Synchronize Python Dependencies
 
 ```bash
 uv sync
@@ -270,11 +290,11 @@ uv run python -c "import pyspark; print(pyspark.__version__)"
 uv run python scripts/00_smoke_test.py
 ```
 
-A successful smoke test confirms that Java, Python, PySpark, and local Spark DataFrame execution are working correctly.
+A successful smoke test confirms that Java, Python, PySpark, and local Spark DataFrame execution are functioning.
 
 ## Data Acquisition
 
-The project uses a reproducible download script for the 36 monthly NYC TLC Yellow Taxi Parquet files covering 2023–2025 and the supporting Taxi Zone reference data.
+The project uses a reproducible download script for all 36 monthly NYC TLC Yellow Taxi Parquet files covering 2023-2025 and the supporting Taxi Zone reference data.
 
 From the repository root:
 
@@ -283,9 +303,9 @@ chmod +x scripts/download_tlc_data.sh
 ./scripts/download_tlc_data.sh
 ```
 
-The download script uses the official NYC TLC source locations by default.
+The script uses the official NYC TLC source locations by default.
 
-The source locations can also be overridden through environment variables if needed:
+Optional source overrides are available through:
 
 ```text
 TLC_TRIP_BASE
@@ -293,11 +313,9 @@ TLC_LOOKUP_URL
 TLC_ZONES_URL
 ```
 
-Existing non-empty source files are not downloaded again.
+Existing non-empty source files are not unnecessarily downloaded again.
 
-The script also avoids unnecessarily re-extracting the Taxi Zone shapefile when the expected extracted shapefile is already present.
-
-The raw Yellow Taxi files are stored locally under:
+The raw Yellow Taxi files are stored under:
 
 ```text
 data/raw/yellow/2023/
@@ -311,9 +329,11 @@ Taxi Zone reference data is stored under:
 data/reference/
 ```
 
-Local raw, reference, generated, and analytical datasets are excluded from Git version control.
+Raw, reference, curated, analytical, streaming, and other generated datasets are stored locally and excluded from Git where appropriate.
 
-After acquisition, run the Phase 1 Spark schema audit:
+## Phase 1 Raw Audit
+
+Run:
 
 ```bash
 uv run python scripts/01_inspect_raw_data.py
@@ -323,16 +343,16 @@ The Phase 1 audit:
 
 - verifies that exactly 36 Yellow Taxi Parquet files exist,
 - reads every monthly file using Spark,
-- records per-file row counts,
-- records per-file column counts,
+- records monthly row counts,
+- records monthly column counts,
 - records raw Spark schemas,
-- detects distinct raw schema variants,
-- records raw file sizes,
+- detects raw schema variants,
+- records file sizes,
 - audits the Taxi Zone lookup,
 - generates `docs/data_manifest.csv`,
 - generates `docs/schema_audit.md`.
 
-Current verified Phase 1 summary:
+Verified Phase 1 summary:
 
 ```text
 Files audited: 36
@@ -342,11 +362,11 @@ Schema variants: 3
 Taxi Zone lookup rows: 265
 ```
 
-No cleaning or canonical schema conversion is performed by the Phase 1 audit. Those tasks belong to Phase 2.
+Phase 1 does not alter the raw files.
 
 ## Batch Pipeline
 
-The planned batch pipeline is:
+The project batch pipeline is:
 
 ```text
 NYC TLC Yellow Taxi Parquet
@@ -361,26 +381,32 @@ Data Quality Validation
         ↓
 Cleaning / Standardization
         ↓
+Partitioned Curated Parquet
+        ↓
 Feature Engineering
         ↓
 Taxi Zone Enrichment
-        ↓
-Partitioned Curated Parquet
         ↓
 Analytical Datasets
         ↓
 EDA / Travel-Time Analysis / Machine Learning
 ```
 
-Phase 1 currently covers the raw data acquisition and schema-audit portion of this pipeline.
+Current implementation status:
 
-Later stages will be documented only after they are implemented and validated.
+```text
+Phase 1: raw acquisition and schema audit       COMPLETE
+Phase 2: cleaning and validation                COMPLETE
+Phase 3+: analytical processing/modeling        NOT YET IMPLEMENTED
+```
+
+Phase 2 converts all 36 source files into a canonical quality-annotated trip-level curated layer.
 
 ## Storage Design
 
 Raw TLC files are preserved unchanged for reproducibility.
 
-The project maintains separate conceptual storage layers:
+The project uses separate storage layers:
 
 ```text
 Raw data
@@ -390,33 +416,125 @@ Curated data
 Analytical / model-ready data
 ```
 
-The raw layer contains the original TLC source data.
+### Raw Layer
 
-Curated outputs are planned to use partitioned Parquet storage, primarily organized by year and month.
+Original NYC TLC monthly Parquet files:
 
-Analytical outputs will later be created at the grain required by downstream analyses, such as zone-hour observations for demand modeling and zone-level feature tables for clustering.
+```text
+data/raw/yellow/
+```
 
-The Phase 1 raw schema audit is complete and documents the source schema differences. The canonical curated schema and final cleaning/type-standardization decisions will be defined during Phase 2.
+### Curated Layer
 
-Raw files will not be modified in place.
+Phase 2 curated Parquet:
+
+```text
+data/curated/trips/
+```
+
+The curated layer is partitioned by:
+
+```text
+source_year
+source_month
+```
+
+These are source-provenance partitions rather than replacements for timestamp-derived analytical features.
+
+The curated layer contains:
+
+- standardized source fields,
+- source provenance,
+- validation-only trip duration,
+- explicit quality flags,
+- quality-issue counts,
+- demand eligibility,
+- travel-time eligibility.
+
+### Analytical Layer
+
+Later Phase 3 outputs will be created at downstream grains such as:
+
+```text
+one row per taxi-zone-hour
+```
+
+for demand analysis/modeling, and:
+
+```text
+one row per taxi zone
+```
+
+for clustering features.
+
+Raw files are never overwritten by curated or analytical outputs.
 
 ## Spark Transformations
 
-TBD — substantive cleaning, feature engineering, geographic enrichment, aggregation, and Spark transformation work has not yet been completed.
+Phase 2 implements the first substantive Spark transformation stage.
 
-Planned Spark operations include:
+Completed Phase 2 operations include:
 
-- schema harmonization
-- filtering and data-quality validation
-- feature engineering
-- Taxi Zone lookup enrichment
-- broadcast joins where appropriate
-- zone-hour demand aggregation
-- Spark SQL/DataFrame operations
-- Spark window-function transformations
-- partitioned Parquet writes
+- canonical schema harmonization across all 36 monthly files,
+- numeric type standardization,
+- normalization of `airport_fee` / `Airport_fee`,
+- nullable canonical handling of the 2025-only `cbd_congestion_fee`,
+- timestamp and project-period validation,
+- source-month consistency validation,
+- trip-duration validation,
+- trip-distance validation,
+- Taxi Zone ID validation,
+- explicit row-level quality flags,
+- separate demand and travel-time eligibility indicators,
+- exact within-source duplicate removal,
+- before/after data-quality profiling,
+- month-by-month deduplication and curated writes to control local shuffle/memory pressure,
+- partitioned Parquet output,
+- read-back verification of the completed curated dataset.
 
-Actual implementations and transformation decisions will be documented only after they are developed and validated.
+The duplicate key includes `source_file`, so exact duplicate removal can be performed independently within each monthly source file without changing the project's duplicate definition.
+
+Detailed Phase 2 rules and evidence are stored in:
+
+```text
+docs/cleaning_decisions.md
+docs/phase2_quality_profile.csv
+docs/phase2_monthly_counts.csv
+```
+
+Phase 3 will add:
+
+- analytical temporal features,
+- derived average trip speed,
+- Taxi Zone name and borough enrichment,
+- broadcast joins,
+- Spark window transformations,
+- zone-hour demand aggregation,
+- zero-demand interval handling.
+
+Those Phase 3 operations are not claimed as completed yet.
+
+## Phase 2 Quality and Eligibility Design
+
+Phase 2 intentionally does not discard every row that contains a potential quality problem.
+
+Instead, the curated layer contains explicit quality metadata.
+
+Demand eligibility requires:
+
+- a pickup timestamp within the project period,
+- a valid TLC pickup LocationID.
+
+Travel-time eligibility additionally requires:
+
+- a drop-off timestamp,
+- positive trip duration,
+- positive trip distance,
+- valid TLC drop-off LocationID.
+
+This design preserves records that remain useful for observed-demand analysis even when they are unsuitable for travel-time analysis.
+
+Positive extreme duration and distance values are retained for Phase 4 EDA rather than being removed using arbitrary pre-EDA thresholds.
 
 ## Streaming Simulation
 
@@ -424,15 +542,13 @@ TBD.
 
 The project plans to use Spark Structured Streaming with a historical subset of TLC records emitted incrementally to simulate arriving taxi events.
 
-The streaming implementation will be developed after the core batch pipeline is working.
+The streaming implementation will be developed after the core batch and analytical pipeline is working.
 
-The project will not claim that historical TLC files constitute a real live NYC taxi feed.
+The project will not claim that historical TLC records constitute a true real-time NYC taxi feed.
 
 ## Machine Learning
 
 TBD.
-
-The planned machine-learning components are:
 
 ### K-Means Clustering
 
@@ -440,69 +556,65 @@ Planned purpose:
 
 Group NYC taxi zones based on similar demand and travel characteristics.
 
-The planned clustering grain is:
+Planned grain:
 
 > one row per taxi zone
 
 Potential features include:
 
-- average hourly demand
-- temporal demand distribution
-- weekend demand share
-- average/median trip duration
-- average trip speed
+- average hourly demand,
+- temporal demand distribution,
+- weekend demand share,
+- average/median trip duration,
+- average trip speed.
 
-Clustering features will be standardized before K-Means because the raw feature scales may differ substantially.
+Clustering features will be standardized before K-Means.
 
-Candidate values of K will be evaluated using Silhouette score together with cluster interpretability.
+Candidate K values will be evaluated using Silhouette score together with substantive cluster interpretation.
 
-No cluster results are reported until the experiments have actually been performed.
+No clustering results are reported until the experiments are actually performed.
 
 ### Demand Prediction
 
 Planned target:
 
-Observed hourly Yellow Taxi pickup count by location and time.
+> observed hourly Yellow Taxi pickup count by location and time
 
-The planned modeling grain is:
+Planned grain:
 
 > one row per taxi-zone-hour
 
 Planned methods:
 
-- historical-average baseline
-- Linear Regression
-- Random Forest Regression
+- historical-average baseline,
+- Linear Regression,
+- Random Forest Regression.
 
-Planned evaluation metrics:
+Planned metrics:
 
-- MAE
-- RMSE
+- MAE,
+- RMSE.
 
-Model evaluation will use chronological holdout rather than a random split.
+Evaluation will use chronological holdout rather than a random split.
 
-The planned temporal evaluation design will be finalized before model training and checked for data leakage.
-
-No model results are reported until the experiments have actually been run and validated.
+No demand-model results are reported until the experiments are run and validated.
 
 ## Visualization / Dashboard
 
 TBD.
 
-The project plans to produce static analytical figures and, if feasible, a lightweight dashboard using aggregated outputs.
+Planned candidate visualizations include:
 
-Potential visualizations include:
+- taxi demand by hour,
+- day-of-week × hour demand heatmap,
+- taxi-zone demand map,
+- trip-duration distribution,
+- travel-time patterns,
+- taxi-zone cluster map,
+- model-performance comparison,
+- streaming simulation output.
 
-- taxi demand by hour
-- day-of-week × hour demand heatmap
-- geographic taxi-zone demand map
-- trip-duration distribution
-- travel-time patterns by time period
-- K-Means taxi-zone cluster visualization
-- model-performance comparison
-- streaming simulation results
-
-Actual figures will be selected based on the observed data and completed analyses.
+Actual figures will be selected based on completed EDA and modeling results.
 
 ## Running the Project
 
@@ -514,19 +626,77 @@ download_tlc_data.sh
 00_smoke_test.py
         ↓
 01_inspect_raw_data.py
-```
-
-The planned full project workflow is:
-
-```text
-download_tlc_data.sh
-        ↓
-00_smoke_test.py
-        ↓
-01_inspect_raw_data.py
         ↓
 02_build_curated.py
-        ↓
+```
+
+### Phase 2 Automated Tests
+
+Run:
+
+```bash
+uv run pytest -q
+```
+
+Current verified result:
+
+```text
+5 passed
+```
+
+### Phase 2 Representative Schema Validation
+
+The Phase 2 sample mode processes one complete monthly file from each of the three raw schema variants:
+
+```text
+2023-01
+2023-02
+2025-01
+```
+
+Run:
+
+```bash
+PYSPARK_SUBMIT_ARGS="--driver-memory 4g pyspark-shell" \
+uv run python scripts/02_build_curated.py --sample
+```
+
+Verified representative-run results:
+
+```text
+Rows before exact dedup: 9455947
+Rows after exact dedup: 9455947
+Exact duplicates removed: 0
+Demand-eligible rows: 9455904
+Travel-eligible rows: 9276269
+Partitions verified: 3
+```
+
+### Phase 2 Full Curated Build
+
+Run:
+
+```bash
+PYSPARK_SUBMIT_ARGS="--driver-memory 4g pyspark-shell" \
+uv run python scripts/02_build_curated.py
+```
+
+Verified full-run results:
+
+```text
+Rows before exact dedup: 128202548
+Rows after exact dedup: 128202541
+Exact duplicates removed: 7
+Demand-eligible rows: 128202394
+Travel-eligible rows: 124713271
+Partitions verified: 36
+```
+
+The 4 GiB driver-memory setting reflects the current local WSL development configuration and may be adjusted for another execution environment.
+
+### Planned Remaining Workflow
+
+```text
 03_build_aggregates.py
         ↓
 04_run_eda.py
@@ -542,110 +712,184 @@ download_tlc_data.sh
 09_run_streaming.py
 ```
 
-Detailed execution instructions will be added as each later stage is implemented and tested.
-
-Scripts that have not yet been implemented should not be interpreted as completed project functionality simply because placeholder files exist.
+Those later scripts are not considered implemented simply because placeholder files exist.
 
 ## Testing
 
-Current completed verification includes:
+Completed verification currently includes:
 
-- Java/Python/PySpark Spark smoke testing
-- verification that all 36 monthly Yellow Taxi files exist
-- verification of raw dataset size
-- detection of incomplete or zero-byte source files
-- Spark readability of every monthly Parquet file
-- per-file row-count verification
-- per-file column-count verification
-- raw schema comparison
-- Taxi Zone lookup inspection
-- reproducible generation of the Phase 1 manifest and schema audit
+### Environment / Phase 0
 
-Additional tests planned for later phases include:
+- Java/Python/PySpark Spark smoke testing.
 
-- feature-engineering validation
-- data-quality-rule validation
-- aggregation invariants
-- curated-dataset validation
-- model-ready dataset construction checks
-- leakage checks
-- streaming validation
+### Phase 1
+
+- verification that all 36 Yellow Taxi files exist,
+- verification of raw dataset size,
+- detection of incomplete or zero-byte source files,
+- Spark readability of every monthly Parquet file,
+- monthly row-count verification,
+- monthly column-count verification,
+- raw schema comparison,
+- Taxi Zone lookup inspection,
+- reproducible Phase 1 manifest generation,
+- reproducible schema-audit generation.
+
+### Phase 2
+
+- five automated validation tests,
+- canonicalization of all three observed raw schema variants,
+- January 2023 airport-fee field-name harmonization,
+- nullable handling of the 2025-only CBD congestion-fee field,
+- project-period validation,
+- source-month validation,
+- duration validation,
+- distance validation,
+- Taxi Zone ID validation,
+- exact duplicate handling,
+- representative three-schema sample validation,
+- full manifest input-row verification,
+- full curated Parquet generation,
+- 36 year/month partition verification,
+- independent curated Parquet read-back,
+- independent row-count verification,
+- independent eligibility-count verification.
+
+Later test work will include:
+
+- feature-engineering validation,
+- aggregation invariants,
+- zero-hour handling,
+- model-ready dataset construction checks,
+- leakage checks,
+- ML evaluation checks,
+- streaming validation.
 
 ## Results
 
-No analytical or machine-learning results are reported yet.
+No EDA, clustering, demand-model, or streaming results are reported yet.
 
-Phase 1 produced verified data-engineering inventory results only:
+### Phase 1 Data-Engineering Results
 
-- 36 monthly Yellow Taxi files
-- 2,158,718,630 raw bytes
-- 128,202,548 raw trip records
-- 3 raw schema variants
-- 265 Taxi Zone lookup records
+Verified Phase 1 inventory:
 
-These values describe the acquired raw data and schema audit; they are not analytical findings about NYC taxi behavior.
+- 36 monthly Yellow Taxi files,
+- 2,158,718,630 raw bytes,
+- 128,202,548 raw trip records,
+- 3 raw schema variants,
+- 265 Taxi Zone lookup records.
 
-Demand patterns, travel-time findings, cluster results, model metrics, and streaming results will be added only after the corresponding analyses have actually been executed and validated.
+### Phase 2 Data-Engineering Results
 
-No fabricated or estimated analytical results will be reported.
+Verified complete Phase 2 output:
+
+- 128,202,548 rows before exact deduplication,
+- 128,202,541 curated rows,
+- 7 exact duplicate records removed,
+- 128,202,394 demand-eligible rows,
+- 124,713,271 travel-time-eligible rows,
+- 3,490,395 rows containing at least one tracked quality issue,
+- 36 curated source year/month partitions.
+
+The seven exact duplicates were distributed across:
+
+- 2023-11: 2
+- 2024-02: 1
+- 2024-07: 1
+- 2024-10: 2
+- 2025-07: 1
+
+Important final Phase 2 quality counts include:
+
+- missing pickup timestamps: 0,
+- missing drop-off timestamps: 0,
+- pickups outside the project period: 147,
+- pickup/source-month mismatches: 1,364,
+- nonpositive durations: 575,383,
+- missing trip distances: 0,
+- negative trip distances: 0,
+- zero trip distances: 2,952,717,
+- invalid pickup LocationIDs: 0,
+- invalid drop-off LocationIDs: 0.
+
+An independent Spark read-back of the written curated Parquet reproduced the final total row count, every monthly partition count, and the principal eligibility/quality totals.
+
+These are pipeline and data-quality results, not substantive findings about NYC transportation behavior.
+
+Demand patterns, travel-time findings, clustering results, demand-prediction metrics, and streaming results will be added only after their corresponding later phases are actually executed and validated.
 
 ## Limitations
 
-Known areas that will require discussion include:
+Known limitations include:
 
-- observed Yellow Taxi pickups are not the same as total latent transportation demand,
+- observed Yellow Taxi pickups are not equivalent to total latent transportation demand,
 - the project analyzes Yellow Taxi records rather than all NYC transportation modes,
 - geographic analysis is based on TLC Taxi Zones rather than road-level GPS trajectories,
-- source data may contain missing, incorrect, inconsistent, or unusual records,
-- raw schemas are not identical across the complete 2023–2025 period,
-- January 2023 contains some raw schema/type differences from later files,
+- source data may contain incorrect, inconsistent, or extreme observations,
+- raw schemas differ across the 2023-2025 period,
+- January 2023 contains raw schema/type differences from later files,
 - 2025 introduces the `cbd_congestion_fee` field,
-- the `cbd_congestion_fee` field is a monetary charge and is not treated as a direct measurement of traffic congestion,
+- `cbd_congestion_fee` is a monetary charge and is not treated as a direct measurement of road congestion,
 - 2025 may represent a different transportation environment from earlier years,
-- predictive relationships do not establish causality.
+- a predictive relationship does not establish causality,
+- positive extreme duration/distance values remain to be investigated during EDA,
+- quality flags may overlap and should not be added as though they represented distinct records.
 
-Additional limitations will be documented based on actual data-quality profiling, EDA, modeling, and streaming results.
+Additional limitations will be documented after EDA, modeling, and streaming evaluation.
 
 ## Reproducibility
 
-Project dependencies are managed using:
+Dependencies are managed using:
 
-- `uv`
-- `pyproject.toml`
-- `uv.lock`
-- `.python-version`
+- `uv`,
+- `pyproject.toml`,
+- `uv.lock`,
+- `.python-version`.
 
-Raw source files are preserved separately from future curated and analytical datasets.
+Raw source files are preserved separately from curated and analytical outputs.
 
-The data-acquisition script uses reproducible official TLC source locations and does not require manual URL entry under the default configuration.
-
-The Phase 1 schema-audit script generates reproducible project evidence including:
+The reproducible Phase 1 evidence includes:
 
 ```text
 docs/data_manifest.csv
 docs/schema_audit.md
 ```
 
-The repository will progressively document:
+The reproducible Phase 2 evidence includes:
 
-- environment requirements
-- setup steps
-- source-data acquisition
-- data sources
-- raw schemas
-- processing sequence
-- cleaning decisions
-- storage structure
-- experiment configuration
-- outputs
-- testing
-- team contributions
+```text
+docs/cleaning_decisions.md
+docs/phase2_quality_profile.csv
+docs/phase2_monthly_counts.csv
+```
 
-The goal is for both team members to be able to reproduce and explain the complete project.
+Phase 2 output is written under:
+
+```text
+data/curated/trips/
+```
+
+and can be independently reread with Spark.
+
+The repository progressively records:
+
+- environment requirements,
+- source-data acquisition,
+- source schemas,
+- canonical schema decisions,
+- cleaning and validation rules,
+- storage organization,
+- experiment configuration,
+- actual outputs,
+- tests,
+- technical decisions,
+- member contributions.
+
+The goal is for both team members to understand, reproduce, and defend the complete system.
 
 ## Team Contributions
 
-Contribution evidence is maintained throughout development in:
+Contribution evidence is maintained in:
 
 ```text
 docs/contribution_log.md
@@ -654,30 +898,34 @@ docs/peer_contribution_summary.md
 
 Additional evidence may include:
 
-- Git commits
-- feature branches
-- pull requests
-- code reviews
-- meeting notes
-- experiment logs
-- task logs
-- project files
-- independent reproduction or verification of project stages
+- Git commits,
+- feature branches,
+- pull requests,
+- code reviews,
+- meeting notes,
+- experiment logs,
+- task logs,
+- independent reproduction and verification.
 
-Contribution records should describe work that was actually performed rather than work that was merely assigned or planned.
+Contribution records describe work that was actually performed rather than work that was merely assigned.
 
-Both team members are expected to understand and be able to explain the complete project, not only the components they primarily implement.
+Both team members are expected to understand the full project rather than only their primarily assigned components.
 
 ## References
 
-Project references are maintained progressively in:
+Project references are maintained in:
 
 ```text
 docs/references.md
 ```
 
-Phase 1 references include the official NYC TLC Trip Record Data source, Yellow Taxi data dictionary, Taxi Zone lookup, and Taxi Zone geographic data.
+Current project references include official NYC TLC sources used for:
 
-Relevant Apache Spark/PySpark, MLlib, Structured Streaming, visualization, and other technical references will be added when those technologies or external resources are actually used.
+- Yellow Taxi Trip Records,
+- Yellow Taxi data definitions,
+- Taxi Zone lookup data,
+- Taxi Zone geographic data.
 
-Any external tutorial, post, or adapted code used during development will also be documented.
+Relevant Apache Spark/PySpark, MLlib, Structured Streaming, visualization, and other technical references will be added when those components are actually used.
+
+Any external tutorial, post, or adapted code used during development must also be documented.

@@ -48,7 +48,7 @@ def main():
 
     spark = (
         SparkSession.builder
-        .appName("COMP644-Raw-Audit")
+        .appName("COMP644-Phase1-Raw-Audit")
         .master("local[*]")
         .getOrCreate()
     )
@@ -67,7 +67,7 @@ def main():
     total_bytes = 0
 
     print("=" * 72)
-    print("COMP 644 - Raw Data Audit")
+    print("COMP 644 - Phase 1 Raw Data Audit")
     print("=" * 72)
 
     for index, path in enumerate(parquet_files, start=1):
@@ -281,7 +281,7 @@ def main():
 
     print()
     print("=" * 72)
-    print("RAW AUDIT COMPLETE")
+    print("Phase 1 RAW AUDIT COMPLETE")
     print("=" * 72)
     print(f"Files audited: {len(records)}")
     print(f"Total raw size (bytes): {total_bytes}")

@@ -1,0 +1,7 @@
+# Decision Log
+
+| Date | Decision | Reason | Impact |
+|---|---|---|---|
+| 2026-09-30 | Perform exact deduplication independently within each monthly source file | `source_file` is part of the duplicate key, so records from different source files cannot be exact duplicates under the project's defined rule. The original combined deduplication attempt also created unnecessary local Spark memory pressure. | Preserves the exact duplicate definition while bounding shuffle size and making the complete 36-month local build feasible. |
+| 2026-09-30 | Preserve positive extreme distance and duration observations during Phase 2 | An extreme positive value is not automatically invalid. Maximum-value rules should be based on observed distributions and defensible domain reasoning rather than arbitrary pre-EDA cutoffs. | Positive extreme observations remain available for Phase 4 EDA. Any later filtering rule must be explicitly justified and documented. |
+| 2026-09-30 | Maintain separate demand and travel-time eligibility flags | A recorded trip may contain a usable pickup for observed-demand analysis even when distance, duration, or drop-off information makes it unsuitable for travel-time analysis. | Prevents unnecessary loss of valid observed-pickup information while allowing travel-time analysis to apply stricter validity requirements. |

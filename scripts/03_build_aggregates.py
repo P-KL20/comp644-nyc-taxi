@@ -13,8 +13,8 @@ from pyspark.sql import SparkSession, functions as F
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nyc_taxi.features import add_trip_features  
-from nyc_taxi.geography import load_zones, enrich_zones  
+from nyc_taxi.features import add_trip_features
+from nyc_taxi.geography import load_zones, enrich_zones
 from nyc_taxi.aggregation import (
     count_zone_hours,
     month_hour_grid,

@@ -115,3 +115,32 @@ def attach_window_features(
         "is_weekend",
         F.col("day_of_week") >= 5,
     )
+
+def combine_source_month_counts(
+    partial_counts: DataFrame,
+) -> DataFrame:
+    """
+    Combine pickup counts from all source months.
+
+    A pickup can be recorded in a source file whose
+    month differs from the actual pickup calendar month.
+    Partition the result by actual pickup time.
+    """
+
+    return (
+        partial_counts
+        .groupBy("PULocationID", "pickup_hour")
+        .agg(
+            F.sum("pickup_count")
+            .cast("long")
+            .alias("pickup_count")
+        )
+        .withColumn(
+            "pickup_year",
+            F.year("pickup_hour"),
+        )
+        .withColumn(
+            "pickup_month",
+            F.month("pickup_hour"),
+        )
+    )

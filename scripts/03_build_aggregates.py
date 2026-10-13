@@ -13,13 +13,14 @@ from pyspark.sql import SparkSession, functions as F
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nyc_taxi.features import add_trip_features  # noqa: E402
-from nyc_taxi.geography import load_zones, enrich_zones  # noqa: E402
-from nyc_taxi.aggregation import (  # noqa: E402
+from nyc_taxi.features import add_trip_features  
+from nyc_taxi.geography import load_zones, enrich_zones  
+from nyc_taxi.aggregation import (
     count_zone_hours,
     month_hour_grid,
     fill_zero_hours,
     attach_window_features,
+    combine_source_month_counts,
 )
 
 
@@ -238,28 +239,65 @@ def main():
             *[str(path) for path in partial_paths]
         )
 
-        merged = (
-            all_partials
-            .groupBy("PULocationID", "pickup_hour")
-            .agg(
-                F.sum("pickup_count")
-                .cast("long")
-                .alias("pickup_count")
-            )
-            .withColumn(
-                "pickup_year",
-                F.year("pickup_hour"),
-            )
-            .withColumn(
-                "pickup_month",
-                F.month("pickup_hour"),
-            )
-        )
+        merged = combine_source_month_counts(all_partials)
 
         merged.write.mode("errorifexists").partitionBy(
             "pickup_year",
             "pickup_month",
         ).parquet(str(work / "merged_counts"))
+
+        # Read back the merged counts before constructing
+        # the calendar grid.
+        merged_readback = spark.read.parquet(
+            str(work / "merged_counts")
+        )
+
+        merged_total = (
+            merged_readback
+            .agg(F.sum("pickup_count").alias("total"))
+            .first()["total"]
+        )
+
+        print(
+            "Combined pickup total across calendar months:",
+            merged_total,
+            flush=True,
+        )
+
+        # Only eligible pickups within the project period
+        # should have entered count_zone_hours().
+        outside_period_count = (
+            merged_readback
+            .filter(
+                F.col("pickup_hour").isNull()
+                | (
+                    F.col("pickup_hour")
+                    < F.to_timestamp_ntz(
+                        F.lit("2023-01-01 00:00:00")
+                    )
+                )
+                | (
+                    F.col("pickup_hour")
+                    >= F.to_timestamp_ntz(
+                        F.lit("2026-01-01 00:00:00")
+                    )
+                )
+            )
+            .limit(1)
+            .count()
+        )
+
+        if outside_period_count != 0:
+            raise AssertionError(
+                "Merged demand contains out-of-period pickups."
+            )
+
+        if not args.sample:
+            if merged_total != EXPECTED_FULL_PICKUPS:
+                raise AssertionError(
+                    f"Merged pickups={merged_total}, "
+                    f"expected={EXPECTED_FULL_PICKUPS}"
+                )
 
         # ----------------------------------------------
         # STAGE C: Create zero-filled calendar hours
@@ -377,6 +415,13 @@ def main():
                 ).otherwise(0)
             ).alias("zero_hours"),
         ).first()
+
+        if args.sample:
+            if merged_total != trip_stats.demand_eligible:
+                raise AssertionError(
+                    "Sample source-month eligible pickups "
+                    "do not equal merged pickup counts."
+                )
 
         start = datetime(
             periods[0][0], periods[0][1], 1

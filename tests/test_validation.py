@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +87,56 @@ def make_raw_row():
         "congestion_surcharge": 2.5,
     }
 
+def make_raw_test_df(spark, records):
+    """
+    Build synthetic test records with explicit TIMESTAMP_NTZ.
+
+    Convert Python datetime values into timestamp strings
+    before Spark infers the schema, preventing accidental
+    timezone conversions.
+    """
+
+    timestamp_columns = (
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+    )
+
+    normalized_records = []
+
+    for original in records:
+        record = dict(original)
+
+        for column_name in timestamp_columns:
+            value = record.get(column_name)
+
+            if value is not None:
+                record[column_name] = value.isoformat(
+                    sep=" "
+                )
+
+        normalized_records.append(record)
+
+    df = spark.createDataFrame(normalized_records)
+
+    for column_name in timestamp_columns:
+        df = df.withColumn(
+            column_name,
+            F.to_timestamp_ntz(F.col(column_name)),
+        )
+
+    for column_name in timestamp_columns:
+        actual_type = (
+            df.schema[column_name]
+            .dataType.simpleString()
+        )
+
+        assert actual_type == "timestamp_ntz", (
+            f"{column_name}: expected timestamp_ntz, "
+            f"got {actual_type}"
+        )
+
+    return df
+
 
 def test_january_2023_airport_fee_name(
     spark,
@@ -123,7 +174,7 @@ def test_january_2023_airport_fee_name(
 
     row["airport_fee"] = 1.25
 
-    raw_df = spark.createDataFrame(
+    raw_df = make_raw_test_df(spark,
         [row]
     )
 
@@ -155,7 +206,7 @@ def test_2025_schema_includes_cbd_fee(
     row["Airport_fee"] = 1.75
     row["cbd_congestion_fee"] = 0.75
 
-    raw_df = spark.createDataFrame(
+    raw_df = make_raw_test_df(spark,
         [row]
     )
 
@@ -202,7 +253,7 @@ def test_quality_flags_and_eligibility(
     bad_location["PULocationID"] = 999
     bad_location["trip_distance"] = 0.0
 
-    raw_df = spark.createDataFrame(
+    raw_df = make_raw_test_df(spark,
         [
             valid,
             bad_duration,
@@ -309,7 +360,7 @@ def test_exact_duplicate_removal(
     row["Airport_fee"] = 1.25
     row["cbd_congestion_fee"] = 0.75
 
-    raw_df = spark.createDataFrame(
+    raw_df = make_raw_test_df(spark,
         [
             row,
             row,
@@ -391,7 +442,7 @@ def test_additional_quality_rules(
     invalid_dropoff["VendorID"] = 107
     invalid_dropoff["DOLocationID"] = 999
 
-    raw_df = spark.createDataFrame(
+    raw_df = make_raw_test_df(spark,
         [
             outside_period,
             month_mismatch,

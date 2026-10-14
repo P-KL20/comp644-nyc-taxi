@@ -2,7 +2,7 @@
 
 ## Project
 
-NYC Taxi Demand & Travel-Time Analysis  
+NYC Taxi Demand & Travel-Time Analysis
 COMP 644 — Big Data
 
 **Implementation owner:** Phone

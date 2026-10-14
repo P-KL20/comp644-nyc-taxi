@@ -1,68 +1,32 @@
-# COMP 644 — Peer Contribution Summary
+# COMP 644 — Team Contributions
 
-## Status
+**Project:** NYC Taxi Demand & Travel-Time Analysis
 
-In progress. Final contributions and mutual sign-off will be completed before final submission.
+**Members:** Phone Pyae Zaw and Joey Soliman
 
-## Current Milestone Ownership
+## Completed and Assigned Work
 
-| Area | Phone | Joey | Status |
-|---|---|---|---|
-| Phase 0 environment setup | Implementation and local verification | Assigned independent auditor | Phone verified; Joey audit pending |
-| Phase 0 GitHub repository | Initialization and configuration | Assigned repository reviewer | Repository established; Joey review pending |
-| Phase 1 data acquisition | Implementation, execution, verification | Assigned independent auditor | Technical work complete; Joey audit pending |
-| Phase 1 raw schema audit | Spark inspection, manifest, schema documentation | Assigned schema auditor | Technical work complete; Joey audit pending |
-| Phase 2 cleaning and validation | Implementation, testing, full build | Assigned cleaning auditor | Technical work complete; Joey audit pending |
-| Phase 2 curated data verification | Independent Spark read-back performed by Phone | Assigned peer auditor | Technical verification passed; Joey audit pending |
-| Phase 3 feature engineering | Implementation, testing, validation | Assigned cross-reviewer | Technical work verified; Joey review pending |
-| Phase 3 geographic enrichment | Implementation, testing, physical plan inspection | Assigned cross-reviewer | Technical work verified; Joey review pending |
-| Phase 3 aggregation and windows | Implementation, testing, validation | Assigned cross-reviewer | Technical work verified; Joey review pending |
-| Phase 3 full build and audits | Complete processing and persisted-data validation | Assigned peer auditor | Full and calendar audits passed; Joey review pending |
-| Phase 4 EDA | Assigned cross-reviewer | Implementation owner | Pending |
-| Phase 4 travel-time analysis | Assigned cross-reviewer | Implementation owner | Pending |
-| Later phases | To be documented | To be documented | Pending |
+| Project Component | Phone | Joey |
+|---|---|---|
+| Environment and GitHub setup | Implemented and verified | Peer review assigned |
+| Data acquisition and raw schema audit | Implemented and verified | Peer review assigned |
+| Data cleaning and validation | Implemented and verified | Peer review assigned |
+| Feature engineering | Implemented and tested | Peer review assigned |
+| Taxi Zone enrichment and Spark broadcast joins | Implemented and tested | Peer review assigned |
+| Zone-hour demand aggregation and Spark window transformations | Implemented and tested | Peer review assigned |
+| Phase 3 integration and data validation | Completed full build and independent technical checks | Peer review and dataset acceptance pending |
+| Exploratory data analysis | Assigned reviewer | Implementation owner — planned |
+| Trip-duration and travel-time analysis | Assigned reviewer | Implementation owner — planned |
+| Phase 4 visualizations | Assigned reviewer | Implementation owner — planned |
 
-## Evidence
+## Collaboration
 
-Phase 0:
-- Commit `132e58f`
-- `scripts/00_smoke_test.py`
-- `pyproject.toml`
-- `uv.lock`
+Phone implemented Phases 0–3, including setup, ingestion, cleaning, feature engineering, geographic enrichment, Spark transformations, and validation.
 
-Phase 1:
-- Commit `018c058`
-- Merge commit `938a597`
-- `scripts/download_tlc_data.sh`
-- `scripts/01_inspect_raw_data.py`
-- `docs/data_manifest.csv`
-- `docs/schema_audit.md`
+Joey is responsible for Phase 4 exploratory data analysis, travel-time analysis, and visualizations.
 
-Phase 2:
-- Commit `3b0832f`
-- Merge commit `dad1bb7`
-- `src/nyc_taxi/validation.py`
-- `scripts/02_build_curated.py`
-- `tests/test_validation.py`
-- `docs/phase2_monthly_counts.csv`
-- `docs/phase2_quality_profile.csv`
-- `docs/cleaning_decisions.md`
+Both members will cross-review their work and remain responsible for understanding the complete project.
 
-Phase 3:
-- `src/nyc_taxi/features.py`
-- `src/nyc_taxi/geography.py`
-- `src/nyc_taxi/aggregation.py`
-- `scripts/03_build_aggregates.py`
-- `scripts/03_audit_analytical.py`
-- `docs/phase3_summary.csv`
-- Local full-build and audit logs
+**Current status:** Phase 3 technical implementation and validation completed. Joey's peer review and dataset handoff acceptance are pending.
 
-## Cross-Review and Acceptance
-
-Phase 3 peer review: Pending.
-
-Phase 4 data handoff acceptance: Pending.
-
-Final mutual contribution sign-off: Pending.
-
-Contributions for earlier and later milestones will be filled in using verified repository history and actual member activity.
+This summary will be updated as later project components are completed.

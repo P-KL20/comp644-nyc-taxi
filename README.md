@@ -235,7 +235,6 @@ comp644-nyc-taxi/
     ├── phase3_to_phase4_handoff.md
     ├── experiment_log.md
     ├── decision_log.md
-    ├── contribution_log.md
     ├── peer_contribution_summary.md
     └── references.md
 ```
@@ -1019,27 +1018,19 @@ The goal is for both team members to understand, reproduce, and defend the compl
 
 ## Team Contributions
 
-Contribution evidence is maintained in:
+Phone implemented and validated Phases 0–3, covering environment setup, data acquisition, cleaning, feature engineering, geographic enrichment, and Spark analytical transformations.
 
-```text
-docs/contribution_log.md
-docs/peer_contribution_summary.md
-```
+Joey is responsible for Phase 4 exploratory data analysis, travel-time analysis, and visualizations.
 
-Additional evidence may include:
+Both members cross-review the project and are expected to understand the entire system.
 
-- Git commits,
-- feature branches,
-- pull requests,
-- code reviews,
-- meeting notes,
-- experiment logs,
-- task logs,
-- independent reproduction and verification.
+The concise contribution summary is available in:
 
-Contribution records describe work that was actually performed rather than work that was merely assigned.
+`docs/peer_contribution_summary.md`
 
-Both team members are expected to understand the full project rather than only their primarily assigned components.
+GitHub commits and pull requests provide additional implementation evidence.
+
+Peer reviews and future contributions will be recorded after they are actually completed.
 
 ## References
 

@@ -294,10 +294,49 @@ docs/phase2_quality_profile.csv
 docs/phase2_monthly_counts.csv
 ```
 
-## Phase 3 Boundary
+## Phase 2 to Phase 3 Data Contract
 
-Phase 2 uses the Taxi Zone lookup only for LocationID validation.
+Phase 2 validates source records, standardizes
+schemas, and assigns demand/travel eligibility.
 
-Phase 3 will perform the actual geographic enrichment of pickup/drop-off IDs into human-readable Taxi Zone and borough fields.
+Phase 3 uses the validated curated records to
+create analytical features, enrich pickup and
+drop-off geography using broadcast joins, and
+aggregate observed pickups by zone and hour.
 
-Phase 3 will also add analytical temporal features, derived average trip speed, Spark window transformations, and zone-hour demand aggregation.
+The two datasets have different grains:
+
+- `trip_features`: one curated trip per row
+- `zone_hour_demand`: one pickup zone per nominal hour
+
+Phase 3 was built and independently validated
+on October 13, 2026.
+
+The source-provenance fields `source_year`
+and `source_month` must not be confused with
+actual pickup-calendar fields `pickup_year`
+and `pickup_month`.
+
+## Phase 3 Analytical Features
+
+| Field | Spark type | Meaning | Notes |
+|---|---|---|---|
+| pickup_hour | timestamp_ntz | Pickup timestamp truncated to nominal hour | Used as hourly demand key |
+| pickup_date | date | Calendar date of pickup | Derived from actual pickup |
+| pickup_year | integer | Year of pickup | Different from source_year |
+| pickup_month | integer | Month of pickup | Different from source_month |
+| hour_of_day | integer | Pickup hour 0–23 | Calendar feature |
+| day_of_week | integer | Monday=0 through Sunday=6 | Calendar feature |
+| is_weekend | boolean | Saturday or Sunday | Calendar feature |
+| trip_duration_minutes | double | Validated duration / 60 | NULL for travel-ineligible trips |
+| average_trip_speed_mph | double | Distance in miles divided by duration in hours | NULL for travel-ineligible trips |
+| pickup_borough | string | Pickup borough name | TLC lookup |
+| pickup_zone | string | Pickup zone name | TLC lookup |
+| pickup_service_zone | string | Pickup service-zone label | TLC lookup |
+| dropoff_borough | string | Drop-off borough name | TLC lookup |
+| dropoff_zone | string | Drop-off zone name | TLC lookup |
+| dropoff_service_zone | string | Drop-off service-zone label | TLC lookup |
+| pickup_count | long | Number of eligible pickups for one zone-hour | Nonnegative, including zero |
+| previous_hour_demand | long | Demand in preceding nominal hour | NULL at initial zone boundary |
+| trailing_24h_mean | double | Mean including current hour and up to 23 prior hours | Descriptive, current-target leakage risk |
+| previous_24h_mean | double | Mean over up to 24 preceding hours | Excludes current target |

@@ -1,0 +1,2 @@
+mode,source_months,lookup_zones,trip_rows,demand_eligible,travel_eligible,zone_hour_rows,hourly_pickup_total,zero_hours
+sample,1,265,3066766,3066728,3020799,197160,3066718,125669

@@ -502,4 +502,4 @@ Phase 2 validation currently includes:
 - 36-partition verification,
 - five passing automated validation tests.
 
-Phase 3 will build analytical features and aggregations from this validated curated layer.
+Phase 3 subsequently used this validated curated layer to generate the complete trip-feature and zone-hour analytical datasets. Its full build and independent validation passed on October 13, 2026.

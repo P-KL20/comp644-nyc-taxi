@@ -201,6 +201,7 @@ comp644-nyc-taxi/
 │   ├── 01_inspect_raw_data.py
 │   ├── 02_build_curated.py
 │   ├── 03_build_aggregates.py
+|   ├── 03_audit_analytical.py
 │   ├── 04_run_eda.py
 │   ├── 05_run_clustering.py
 │   ├── 06_run_demand_models.py
@@ -230,9 +231,10 @@ comp644-nyc-taxi/
     ├── cleaning_decisions.md
     ├── phase2_quality_profile.csv
     ├── phase2_monthly_counts.csv
+    ├── phase3_analytical_design.md
+    ├── phase3_to_phase4_handoff.md
     ├── experiment_log.md
     ├── decision_log.md
-    ├── contribution_log.md
     ├── peer_contribution_summary.md
     └── references.md
 ```
@@ -397,7 +399,9 @@ Current implementation status:
 ```text
 Phase 1: raw acquisition and schema audit       COMPLETE
 Phase 2: cleaning and validation                COMPLETE
-Phase 3+: analytical processing/modeling        NOT YET IMPLEMENTED
+Phase 3: analytical transformations             BUILT AND AUDITED
+Phase 4: EDA and travel-time analysis           PENDING
+Phase 5+: modeling, streaming and integration   PENDING
 ```
 
 Phase 2 converts all 36 source files into a canonical quality-annotated trip-level curated layer.
@@ -453,21 +457,48 @@ The curated layer contains:
 
 ### Analytical Layer
 
-Later Phase 3 outputs will be created at downstream grains such as:
+Phase 3 has generated two complete analytical
+Parquet datasets.
 
-```text
-one row per taxi-zone-hour
-```
+**Trip features**
 
-for demand analysis/modeling, and:
+Path: `data/analytical/trip_features/`
 
-```text
-one row per taxi zone
-```
+Grain: One curated Yellow Taxi trip per row.
 
-for clustering features.
+Storage partitions:
+- `source_year`
+- `source_month`
 
-Raw files are never overwritten by curated or analytical outputs.
+Contains temporal features, validated duration and
+speed, geographic labels, eligibility indicators,
+and selected quality flags.
+
+**Zone-hour demand**
+
+Path: `data/analytical/zone_hour_demand/`
+
+Grain: One Taxi Zone and nominal calendar-hour label.
+
+Storage partitions:
+- `pickup_year`
+- `pickup_month`
+
+Contains eligible pickup counts, explicitly
+zero-filled hours, calendar attributes,
+and chronological demand-window statistics.
+
+These datasets are validated against
+the Phase 2 curated data.
+
+Full Phase 3 validation results are recorded in:
+
+- `docs/phase3_summary.csv`
+- `docs/phase3_analytical_design.md`
+
+Zone-level features specifically prepared for
+K-Means clustering are planned for a later phase.
+They are not yet implemented.
 
 ## Spark Transformations
 
@@ -502,17 +533,26 @@ docs/phase2_quality_profile.csv
 docs/phase2_monthly_counts.csv
 ```
 
-Phase 3 will add:
+Phase 3 implements and validates:
 
-- analytical temporal features,
-- derived average trip speed,
-- Taxi Zone name and borough enrichment,
-- broadcast joins,
-- Spark window transformations,
-- zone-hour demand aggregation,
-- zero-demand interval handling.
+- temporal feature engineering,
+- valid trip duration and average speed,
+- pickup/drop-off Taxi Zone enrichment,
+- explicit Spark broadcast joins,
+- pickup-zone and calendar-hour aggregation,
+- source-month boundary count reconciliation,
+- zero-filled nominal zone-hour intervals,
+- lag and rolling-average Spark window operations,
+- partitioned analytical Parquet output,
+- full-data and independent read-back validation.
 
-Those Phase 3 operations are not claimed as completed yet.
+The October 13, 2026 run successfully
+processed all 36 source months.
+
+The geographic broadcast join and
+chronological Spark window calculations are
+the project's two explicitly documented
+non-trivial Phase 3 transformations.
 
 ## Phase 2 Quality and Eligibility Design
 
@@ -622,27 +662,38 @@ The currently implemented workflow is:
 
 ```text
 download_tlc_data.sh
-        ↓
-00_smoke_test.py
-        ↓
+        |
+        v
 01_inspect_raw_data.py
-        ↓
+        |
+        v
 02_build_curated.py
+        |
+        v
+03_build_aggregates.py
+        |
+        v
+03_audit_analytical.py
+        |
+        v
+04_run_eda.py (Phase 4, pending)
 ```
 
-### Phase 2 Automated Tests
+### Automated Tests
 
-Run:
+The combined Phase 2 and Phase 3 suite currently
+contains 14 passing automated tests.
 
-```bash
-uv run pytest -q
-```
+The original Phase 2 validation suite contributed
+five tests, with nine additional Phase 3 tests.
 
-Current verified result:
+The Phase 3 tests cover feature engineering,
+geographic enrichment, demand aggregation,
+zero-hour handling, windows, and boundaries.
 
-```text
-5 passed
-```
+Latest recorded full-suite result (2026-10-13):
+
+`14 passed`
 
 ### Phase 2 Representative Schema Validation
 
@@ -694,11 +745,65 @@ Partitions verified: 36
 
 The 4 GiB driver-memory setting reflects the current local WSL development configuration and may be adjusted for another execution environment.
 
+### Phase 3 Analytical Build
+
+Prerequisite:
+Complete validated Phase 2 curated Parquet data.
+
+Automated regression tests:
+
+```bash
+uv run pytest -q
+```
+
+Verified October 13 result: 14 tests passed.
+
+January 2023 source-month sample:
+
+```bash
+PYSPARK_SUBMIT_ARGS="--driver-memory 4g pyspark-shell" \
+uv run python scripts/03_build_aggregates.py --sample
+```
+
+Full 36-month analytical build:
+
+```bash
+PYSPARK_SUBMIT_ARGS="--driver-memory 4g pyspark-shell" \
+uv run python scripts/03_build_aggregates.py
+```
+
+Independent persisted-data audit:
+
+```bash
+PYSPARK_SUBMIT_ARGS="--driver-memory 4g pyspark-shell" \
+uv run python scripts/03_audit_analytical.py
+```
+
+**Important:** The builder intentionally refuses
+to overwrite an existing analytical output.
+
+These commands are provided for reproducibility.
+Do not rerun the full builder against existing
+completed output directories without first
+inspecting and deliberately planning a rebuild.
+
+Verified full results:
+
+- Trip-feature rows: 128,202,541
+- Demand-eligible trips: 128,202,394
+- Travel-time-eligible trips: 124,713,271
+- Zone-hour rows: 6,970,560
+- Hourly pickup total: 128,202,394
+- Zero-pickup zone-hours: 3,591,988
+
+Both the full pipeline and independent audit passed.
+
+Final analytical data folders are excluded from Git
+and must be reproduced or transferred separately.
+
 ### Planned Remaining Workflow
 
 ```text
-03_build_aggregates.py
-        ↓
 04_run_eda.py
         ↓
 05_run_clustering.py
@@ -816,6 +921,30 @@ An independent Spark read-back of the written curated Parquet reproduced the fin
 
 These are pipeline and data-quality results, not substantive findings about NYC transportation behavior.
 
+### Phase 3 Analytical Dataset Results
+
+Verified October 13, 2026:
+
+| Metric | Result |
+|---|---:|
+| Processed source months | 36 |
+| Reference Taxi Zones | 265 |
+| Enriched trip rows | 128,202,541 |
+| Demand-eligible trips | 128,202,394 |
+| Travel-time-eligible trips | 124,713,271 |
+| Zone-hour rows | 6,970,560 |
+| Total zone-hour pickups | 128,202,394 |
+| Zero-pickup zone-hours | 3,591,988 |
+
+The sum of zone-hour pickup counts equals the
+number of demand-eligible curated trip records.
+
+All 36 source-month feature counts reconcile to the Phase 2 report.
+
+The independent Parquet audit verified required schemas, eligible geographic enrichment, the hourly timeline, duplicate-key absence, and a cross-month historical lag.
+
+These are data-engineering validation results, not transportation-pattern findings.
+
 Demand patterns, travel-time findings, clustering results, demand-prediction metrics, and streaming results will be added only after their corresponding later phases are actually executed and validated.
 
 ## Limitations
@@ -889,27 +1018,19 @@ The goal is for both team members to understand, reproduce, and defend the compl
 
 ## Team Contributions
 
-Contribution evidence is maintained in:
+Phone implemented and validated Phases 0–3, covering environment setup, data acquisition, cleaning, feature engineering, geographic enrichment, and Spark analytical transformations.
 
-```text
-docs/contribution_log.md
-docs/peer_contribution_summary.md
-```
+Joey is responsible for Phase 4 exploratory data analysis, travel-time analysis, and visualizations.
 
-Additional evidence may include:
+Both members cross-review the project and are expected to understand the entire system.
 
-- Git commits,
-- feature branches,
-- pull requests,
-- code reviews,
-- meeting notes,
-- experiment logs,
-- task logs,
-- independent reproduction and verification.
+The concise contribution summary is available in:
 
-Contribution records describe work that was actually performed rather than work that was merely assigned.
+`docs/peer_contribution_summary.md`
 
-Both team members are expected to understand the full project rather than only their primarily assigned components.
+GitHub commits and pull requests provide additional implementation evidence.
+
+Peer reviews and future contributions will be recorded after they are actually completed.
 
 ## References
 

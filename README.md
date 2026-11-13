@@ -400,7 +400,7 @@ Current implementation status:
 Phase 1: raw acquisition and schema audit       COMPLETE
 Phase 2: cleaning and validation                COMPLETE
 Phase 3: analytical transformations             BUILT AND AUDITED
-Phase 4: EDA and travel-time analysis           PENDING
+Phase 4: EDA and travel-time analysis           IMPLEMENTED; FINAL REVIEW PENDING
 Phase 5+: modeling, streaming and integration   PENDING
 ```
 
@@ -676,7 +676,7 @@ download_tlc_data.sh
 03_audit_analytical.py
         |
         v
-04_run_eda.py (Phase 4, pending)
+04_run_eda.py (Phase 4 DuckDB EDA)
 ```
 
 ### Automated Tests
@@ -1050,3 +1050,41 @@ Current project references include official NYC TLC sources used for:
 Relevant Apache Spark/PySpark, MLlib, Structured Streaming, visualization, and other technical references will be added when those components are actually used.
 
 Any external tutorial, post, or adapted code used during development must also be documented.
+## Phase 4 EDA
+
+Spark builds and validates the analytical datasets. Phase 4 uses DuckDB to query those Parquet outputs locally, pandas for small summaries, and matplotlib/seaborn for figures. See the [explanatory notebook](notebooks/phase4_eda.ipynb) and [findings summary](docs/phase4_findings.md). Final validation and peer review remain pending.
+
+### Windows EDA environment
+
+Use Windows Python 3.12. From the repository root, create the local environment and install the EDA requirements:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-eda.txt
+```
+
+If the EDA environment already exists, reuse it. `requirements-eda.txt` pins direct EDA dependencies; it is not a full transitive lock. The Spark environment remains described by `pyproject.toml`, `uv.lock`, and `.python-version`; avoid synchronizing the Windows EDA environment with `uv sync`.
+
+Place the separately supplied analytical Parquet directories under `data/analytical/trip_features/` and `data/analytical/zone_hour_demand/`, preserving their partition folders. Place the Taxi Zone lookup at `data/reference/taxi_zone_lookup.csv`.
+
+### Run the notebook or Python script
+
+Launch JupyterLab from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Open `notebooks/phase4_eda.ipynb`, select the repository's `.venv` interpreter, and run all cells in order. If needed, register a named kernel:
+
+```powershell
+.\.venv\Scripts\python.exe -m ipykernel install --user --name comp644-nyc-taxi-eda --display-name "Python (COMP644 NYC Taxi EDA)"
+```
+
+To reproduce the tables and figures without Jupyter:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/04_run_eda.py
+```
+
+Both entry points use `src/nyc_taxi/travel_analysis.py`. Restart the notebook kernel after editing that module. The runner saves CSV tables under `outputs/tables/` and PNG figures under `outputs/figures/`, overwriting outputs with the same names. Data is read only; `.venv`, data, and generated outputs are excluded from Git. Approximate percentiles may vary slightly between runs. Candidate restrictions are sensitivity scenarios and have not been adopted as additional exclusions.

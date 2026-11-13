@@ -1,6 +1,6 @@
 # Phase 4 — Exploratory findings
 
-Status: analysis and command-line runner implemented; fresh-kernel notebook validation passed on 2026-11-08. Final documentation review and peer review remain pending. No additional exclusion policy has been adopted. This summary records the current generated results; approximate percentiles may vary slightly across runs.
+Status: Phase 4 implementation completed. The command-line EDA runner was independently reproduced by Phone on November 13, 2026, using WSL Ubuntu and an isolated Python 3.12 environment. The run passed its built-in validation checks, produced eight figures and eighteen CSV tables, and the existing fourteen automated tests passed. Final visual inspection and analytical reviewer acceptance are documented below.
 
 ## Scope and reproducibility
 
@@ -69,3 +69,44 @@ Banding does not hold exact routes or distances constant, and other weekday hour
 ## Limits
 
 Recorded Yellow Taxi pickups do not measure latent or unmet demand. Travel duration is recorded trip time; speed is derived from distance and duration. Nominal timezone-naive hours do not distinguish repeated daylight-saving hours. Results pool years and seasons, and 2025 comparisons do not establish policy causation. The current-inclusive demand rolling mean must not predict its own hour's target.
+
+## Final Independent Review
+
+**Review date:** 2026-11-13
+**Implementation owner:** Joey Soliman
+**Independent reviewer:** Phone Pyae Zaw
+
+### Reproducibility
+
+- Environment: WSL2 Ubuntu, Python 3.12.3
+- EDA runner: PASSED
+- Generated figures: 8
+- Generated CSV tables: 18
+- Existing automated tests: 14 passed
+- Reconciled against Phase 3 analytical outputs
+
+### Visual Inspection
+
+All eight figures passed inspection.
+
+### Numerical and Analytical Review
+
+Generated CSV results match the reported findings.
+
+### Outlier Policy
+
+The Phase 4 sensitivity experiments investigated unusual positive distances, durations, and speeds.
+
+No new cleaning exclusions were adopted during Phase 4. The Phase 2 eligibility definitions and underlying analytical datasets remain unchanged.
+
+### Limitations
+
+- Observed pickups do not measure unmet demand.
+- Duration and speed do not directly measure congestion.
+- Timezone-naive hours have daylight-saving limitations.
+- 2025 comparisons are descriptive rather than causal.
+- Extreme records remain a data-quality limitation.
+
+### Final Reviewer Decision
+
+ACCEPTED

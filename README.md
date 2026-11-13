@@ -400,7 +400,7 @@ Current implementation status:
 Phase 1: raw acquisition and schema audit       COMPLETE
 Phase 2: cleaning and validation                COMPLETE
 Phase 3: analytical transformations             BUILT AND AUDITED
-Phase 4: EDA and travel-time analysis           IMPLEMENTED; FINAL REVIEW PENDING
+Phase 4: EDA and travel-time analysis           COMPLETE AND INDEPENDENTLY VERIFIED
 Phase 5+: modeling, streaming and integration   PENDING
 ```
 
@@ -654,7 +654,16 @@ Planned candidate visualizations include:
 - model-performance comparison,
 - streaming simulation output.
 
-Actual figures will be selected based on completed EDA and modeling results.
+Actual figures from EDA:
+
+- outputs/figures/distance_duration_relationship.png
+- outputs/figures/travel_distributions.png
+- outputs/figures/weekday_weekend_hourly_pickups.png
+- outputs/figures/hourly_citywide_pickups.png
+- outputs/figures/pickup_geography.png
+- outputs/figures/weekday_period_duration_by_distance.png
+- outputs/figures/monthly_citywide_pickups.png
+- outputs/figures/weekday_hour_pickups_heatmap.png
 
 ## Running the Project
 
@@ -872,7 +881,7 @@ Later test work will include:
 
 ## Results
 
-No EDA, clustering, demand-model, or streaming results are reported yet.
+EDA findings now exist; ML and streaming remain pending.
 
 ### Phase 1 Data-Engineering Results
 
@@ -945,7 +954,7 @@ The independent Parquet audit verified required schemas, eligible geographic enr
 
 These are data-engineering validation results, not transportation-pattern findings.
 
-Demand patterns, travel-time findings, clustering results, demand-prediction metrics, and streaming results will be added only after their corresponding later phases are actually executed and validated.
+Phase 4 findings are available in `docs/phase4_findings.md`.
 
 ## Limitations
 
@@ -961,7 +970,7 @@ Known limitations include:
 - `cbd_congestion_fee` is a monetary charge and is not treated as a direct measurement of road congestion,
 - 2025 may represent a different transportation environment from earlier years,
 - a predictive relationship does not establish causality,
-- positive extreme duration/distance values remain to be investigated during EDA,
+- Extremes were investigated during EDA and no new exclusions were adopted,
 - quality flags may overlap and should not be added as though they represented distinct records.
 
 Additional limitations will be documented after EDA, modeling, and streaming evaluation.
@@ -1052,7 +1061,7 @@ Relevant Apache Spark/PySpark, MLlib, Structured Streaming, visualization, and o
 Any external tutorial, post, or adapted code used during development must also be documented.
 ## Phase 4 EDA
 
-Spark builds and validates the analytical datasets. Phase 4 uses DuckDB to query those Parquet outputs locally, pandas for small summaries, and matplotlib/seaborn for figures. See the [explanatory notebook](notebooks/phase4_eda.ipynb) and [findings summary](docs/phase4_findings.md). Final validation and peer review remain pending.
+Spark builds and validates the analytical datasets. Phase 4 uses DuckDB to query those Parquet outputs locally, pandas for small summaries, and matplotlib/seaborn for figures. See the [explanatory notebook](notebooks/phase4_eda.ipynb) and [findings summary](docs/phase4_findings.md).
 
 ### Windows EDA environment
 
@@ -1066,6 +1075,24 @@ py -3.12 -m venv .venv
 If the EDA environment already exists, reuse it. `requirements-eda.txt` pins direct EDA dependencies; it is not a full transitive lock. The Spark environment remains described by `pyproject.toml`, `uv.lock`, and `.python-version`; avoid synchronizing the Windows EDA environment with `uv sync`.
 
 Place the separately supplied analytical Parquet directories under `data/analytical/trip_features/` and `data/analytical/zone_hour_demand/`, preserving their partition folders. Place the Taxi Zone lookup at `data/reference/taxi_zone_lookup.csv`.
+
+### WSL2 independent EDA reproduction
+
+The Phase 4 EDA runner was independently reproduced on November 13, 2026, using WSL Ubuntu and Python 3.12.
+
+From the repository root:
+
+    mkdir -p "$HOME/.venvs"
+    uv venv --python 3.12 "$HOME/.venvs/comp644-eda"
+    uv pip install --python "$HOME/.venvs/comp644-eda/bin/python" -r requirements-eda.txt
+
+Run:
+
+    "$HOME/.venvs/comp644-eda/bin/python" scripts/04_run_eda.py
+
+The runner writes figures to outputs/figures/ and CSV tables to outputs/tables/.
+
+The main PySpark environment remains managed separately using pyproject.toml and uv.lock.
 
 ### Run the notebook or Python script
 

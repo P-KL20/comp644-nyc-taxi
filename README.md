@@ -401,7 +401,9 @@ Phase 1: raw acquisition and schema audit       COMPLETE
 Phase 2: cleaning and validation                COMPLETE
 Phase 3: analytical transformations             BUILT AND AUDITED
 Phase 4: EDA and travel-time analysis           COMPLETE AND INDEPENDENTLY VERIFIED
-Phase 5+: modeling, streaming and integration   PENDING
+Phase 5: Machine Learning                       IMPLEMENTED AND VALIDATED; TEAM REVIEW PENDING
+Phase 6: Structured Streaming                   PENDING
+Phase 7+: dashboard and final integration       PENDING
 ```
 
 Phase 2 converts all 36 source files into a canonical quality-annotated trip-level curated layer.
@@ -496,9 +498,7 @@ Full Phase 3 validation results are recorded in:
 - `docs/phase3_summary.csv`
 - `docs/phase3_analytical_design.md`
 
-Zone-level features specifically prepared for
-K-Means clustering are planned for a later phase.
-They are not yet implemented.
+Phase 5 constructs zone-level features from the validated analytical datasets for K-Means clustering. The implementation and results are documented in docs/phase5_findings.md.
 
 ## Spark Transformations
 
@@ -586,58 +586,157 @@ The streaming implementation will be developed after the core batch and analytic
 
 The project will not claim that historical TLC records constitute a true real-time NYC taxi feed.
 
+
 ## Machine Learning
 
-TBD.
+Phase 5 implements K-Means taxi-zone clustering and hourly Yellow Taxi pickup demand prediction using Apache Spark MLlib.
+
+The models use the validated Phase 3 analytical Parquet datasets covering January 2023 through December 2025.
 
 ### K-Means Clustering
 
-Planned purpose:
+**Clustering grain:** One TLC pickup zone.
 
-Group NYC taxi zones based on similar demand and travel characteristics.
+The implementation creates one profile for each of the 265 taxi zones using:
 
-Planned grain:
+- Mean hourly pickup count
+- Standard deviation of hourly pickup count
+- Weekend pickup share
+- Evening pickup share
+- Overnight pickup share
+- Median travel-eligible trip duration
 
-> one row per taxi zone
+The six numerical features are standardized before K-Means clustering.
 
-Potential features include:
+K values from 2 through 6 were evaluated using silhouette score and cluster interpretability.
 
-- average hourly demand,
-- temporal demand distribution,
-- weekend demand share,
-- average/median trip duration,
-- average trip speed.
+**K = 3** achieved the highest evaluated silhouette score, approximately **0.7043**.
 
-Clustering features will be standardized before K-Means.
+The selected clustering contains three groups with 212, 15, and 38 zones, respectively.
 
-Candidate K values will be evaluated using Silhouette score together with substantive cluster interpretation.
+The clustering analysis is descriptive and uses the complete 2023–2025 period. Its full-period assignments are not used as predictors in the held-out 2025 demand evaluation.
 
-No clustering results are reported until the experiments are actually performed.
+### Hourly Demand Prediction
 
-### Demand Prediction
+**Prediction grain:** One TLC pickup zone and one nominal calendar hour.
 
-Planned target:
+**Target:** `pickup_count`, representing observed demand-eligible Yellow Taxi pickups.
 
-> observed hourly Yellow Taxi pickup count by location and time
+Three prediction methods are evaluated:
 
-Planned grain:
+1. Historical-average baseline
+2. Linear Regression
+3. Random Forest Regression
 
-> one row per taxi-zone-hour
+The chronological evaluation uses the following periods:
 
-Planned methods:
+| Split | Period | Zone-hour observations |
+|---|---|---:|
+| Training | January 2023–June 2024 | 3,478,920 |
+| Validation | July–December 2024 | 1,170,240 |
+| Final refit | January 2023–December 2024 | 4,649,160 |
+| Final test | January–December 2025 | 2,321,400 |
 
-- historical-average baseline,
-- Linear Regression,
-- Random Forest Regression.
+The final refit includes the training and validation periods.
 
-Planned metrics:
+The evaluation assumes rolling one-hour-ahead availability of previously recorded pickup counts.
 
-- MAE,
-- RMSE.
+The target-inclusive `trailing_24h_mean` is excluded from model predictors to avoid directly leaking current-hour demand into predictions.
 
-Evaluation will use chronological holdout rather than a random split.
+Model features include historical pickup counts, previous-24-hour demand statistics, a training-derived zone mean, and encoded calendar variables.
 
-No demand-model results are reported until the experiments are run and validated.
+Random Forest uses a deterministic 5% training sample, 20 trees, and maximum depth 8 in the final reported experiment.
+
+A separate 10% Random Forest training-sample experiment was also evaluated and preserved for comparison.
+
+### Evaluation Results
+
+The primary model-selection criterion is validation mean absolute error (MAE). Root mean squared error (RMSE) is reported as an additional diagnostic.
+
+| Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
+|---|---:|---:|---:|---:|
+| Historical baseline | **4.4464** | 15.5677 | 5.9711 | 17.8389 |
+| Linear Regression | 5.1020 | **14.8556** | 5.9870 | **16.5698** |
+| Random Forest (5%) | 4.7489 | 17.5756 | **5.6781** | 20.1146 |
+
+The **historical-average baseline** is the validation-MAE-selected method.
+
+Random Forest achieves the lowest 2025 test MAE, while Linear Regression achieves the lowest 2025 test RMSE.
+
+These test results do not retroactively change the validation-based model-selection decision.
+
+The models estimate observed Yellow Taxi pickup volume, not unmet or latent transportation demand.
+
+The 2025 evaluation may be affected by changes in transportation patterns, but it does not establish a causal effect of congestion pricing.
+
+### Reproducing Phase 5
+
+Phase 5 runs in the project's WSL2 Ubuntu environment using Java 17, Python 3.11, uv, and PySpark 4.2.0.
+
+From the repository root, synchronize dependencies:
+
+```bash
+uv sync --locked
+```
+
+Run the automated tests:
+
+```bash
+uv run pytest -q
+```
+
+Run K-Means clustering:
+
+```bash
+uv run python scripts/05_run_clustering.py
+```
+
+Run the demand-model evaluation with the final 5% Random Forest configuration:
+
+```bash
+uv run python scripts/06_run_demand_models.py --rf-percent 5
+```
+
+Both modeling scripts require the validated local Phase 3 Parquet datasets:
+
+- `data/analytical/zone_hour_demand/`
+- `data/analytical/trip_features/`
+
+The scripts do not recreate the earlier raw, curated, or analytical datasets.
+
+### Phase 5 Outputs
+
+**Clustering results:**
+
+- `docs/phase5_kmeans_scores.csv` — Silhouette scores for candidate K values.
+- `docs/phase5_zone_clusters.csv` — Taxi-zone cluster assignments and profiles.
+- `docs/phase5_cluster_summary.csv` — Cluster-level summary statistics.
+
+**Demand-model results:**
+
+- `docs/phase5_demand_metrics.csv` — Final validation and test evaluation metrics.
+- `docs/phase5_demand_metrics_rf10_exploratory.csv` — Preserved 10% Random Forest experiment.
+
+**Local model artifacts:**
+
+Trained Spark model artifacts are stored under `outputs/models/`.
+
+The `outputs/` directory is excluded from Git, so model files must be reproduced or transferred separately when needed.
+
+**Local execution logs:**
+
+Detailed Spark execution logs are stored under `outputs/logs/`, which is also excluded from Git.
+
+### Phase 5 Documentation
+
+Detailed methodology, results, decisions, and limitations are documented in:
+
+- [Phase 5 Protocol](docs/phase5_protocol.md)
+- [Phase 5 Findings](docs/phase5_findings.md)
+- [Experiment Log](docs/experiment_log.md)
+- [Decision Log](docs/decision_log.md)
+
+Phase 5 modeling implementation and full-data evaluation have been completed. Final team review and GitHub integration are tracked separately before formal milestone acceptance.
 
 ## Visualization / Dashboard
 
@@ -684,25 +783,25 @@ download_tlc_data.sh
         v
 03_audit_analytical.py
         |
-        v
-04_run_eda.py (Phase 4 DuckDB EDA)
+        +---------------------+----------------------+
+        |                     |                      |
+        v                     v                      v
+04_run_eda.py       05_run_clustering.py   06_run_demand_models.py
 ```
 
 ### Automated Tests
 
-The combined Phase 2 and Phase 3 suite currently
-contains 14 passing automated tests.
+The combined automated test suite contains 18 tests:
 
-The original Phase 2 validation suite contributed
-five tests, with nine additional Phase 3 tests.
+- Phase 2: 5 validation tests.
+- Phase 3: 9 feature, geography, and aggregation tests.
+- Phase 5: 4 model-data and clustering tests.
 
-The Phase 3 tests cover feature engineering,
-geographic enrichment, demand aggregation,
-zero-hour handling, windows, and boundaries.
+Latest recorded full-suite execution: November 19, 2026.
 
-Latest recorded full-suite result (2026-10-13):
+**Result: 18 passed in 17.89 seconds.**
 
-`14 passed`
+The earlier October 13 run of 14 tests remains historical Phase 3 verification evidence.
 
 ### Phase 2 Representative Schema Validation
 
@@ -810,23 +909,19 @@ Both the full pipeline and independent audit passed.
 Final analytical data folders are excluded from Git
 and must be reproduced or transferred separately.
 
-### Planned Remaining Workflow
+### Upcoming Phase 6 Streaming Workflow
 
 ```text
-04_run_eda.py
-        ↓
-05_run_clustering.py
-        ↓
-06_run_demand_models.py
-        ↓
 07_prepare_stream_data.py
-        ↓
+        |
+        v
 08_stream_producer.py
-        ↓
+        |
+        v
 09_run_streaming.py
 ```
 
-Those later scripts are not considered implemented simply because placeholder files exist.
+These scripts are planned Phase 6 work, not implemented functionality.
 
 ## Testing
 
@@ -869,19 +964,21 @@ Completed verification currently includes:
 - independent row-count verification,
 - independent eligibility-count verification.
 
-Later test work will include:
+### Phase 3 automated tests cover
 
-- feature-engineering validation,
-- aggregation invariants,
-- zero-hour handling,
-- model-ready dataset construction checks,
-- leakage checks,
-- ML evaluation checks,
-- streaming validation.
+feature engineering, geographic enrichment, aggregation invariants, zero-hour representation, historical windows, and source-month boundaries.
+
+### Phase 5 automated tests cover
+
+chronological split boundaries, excluded target-inclusive predictors, training-derived zone statistics, the historical baseline, and synthetic K-Means behavior.
+
+The complete automated suite passed 18 tests on November 19, 2026.
+
+Streaming-specific validation remains planned for Phase 6.
 
 ## Results
 
-EDA findings now exist; ML and streaming remain pending.
+Phase 4 EDA and Phase 5 machine-learning results are available. Phase 5 team review and GitHub integration are pending, and the Phase 6 streaming implementation remains planned.
 
 ### Phase 1 Data-Engineering Results
 
@@ -973,7 +1070,7 @@ Known limitations include:
 - Extremes were investigated during EDA and no new exclusions were adopted,
 - quality flags may overlap and should not be added as though they represented distinct records.
 
-Additional limitations will be documented after EDA, modeling, and streaming evaluation.
+Phase 4 and Phase 5 limitations are documented in their respective findings files. Additional streaming and integration limitations will be documented after those components are implemented and evaluated.
 
 ## Reproducibility
 
@@ -1027,11 +1124,13 @@ The goal is for both team members to understand, reproduce, and defend the compl
 
 ## Team Contributions
 
-Phone implemented and validated Phases 0–3, covering environment setup, data acquisition, cleaning, feature engineering, geographic enrichment, and Spark analytical transformations.
+Phone implemented and validated Phases 0–3 and completed the Phase 5 machine-learning implementation and full-data experiments.
 
-Joey is responsible for Phase 4 exploratory data analysis, travel-time analysis, and visualizations.
+Joey implemented Phase 4 exploratory and travel-time analysis, which Phone independently reviewed.
 
-Both members cross-review the project and are expected to understand the entire system.
+Joey is assigned primary ownership of Phase 6 Structured Streaming and will independently review the Phase 5 machine-learning implementation.
+
+Both members are expected to understand and defend the full system. Independent reviews and contribution evidence are maintained in `docs/peer_contribution_summary.md`.
 
 The concise contribution summary is available in:
 

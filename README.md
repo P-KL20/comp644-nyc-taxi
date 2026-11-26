@@ -63,7 +63,7 @@ Analytical Datasets
 EDA / Travel-Time Analysis / Machine Learning
 ```
 
-A separate later branch of the project will use Spark Structured Streaming with a historical subset emitted incrementally to simulate arriving taxi events.
+Phase 6 uses Spark Structured Streaming to simulate arriving taxi pickups by publishing a historical subset incrementally.
 
 The final architecture diagram will be added after the major analytical, modeling, and streaming components are implemented and verified.
 
@@ -402,7 +402,7 @@ Phase 2: cleaning and validation                COMPLETE
 Phase 3: analytical transformations             BUILT AND AUDITED
 Phase 4: EDA and travel-time analysis           COMPLETE AND INDEPENDENTLY VERIFIED
 Phase 5: Machine Learning                       IMPLEMENTED AND VALIDATED; TEAM REVIEW PENDING
-Phase 6: Structured Streaming                   PENDING
+Phase 6: Structured Streaming                   IMPLEMENTED
 Phase 7+: dashboard and final integration       PENDING
 ```
 
@@ -578,14 +578,41 @@ Positive extreme duration and distance values are retained for Phase 4 EDA rathe
 
 ## Streaming Simulation
 
-TBD.
+Phase 6 replays historical Yellow Taxi trips through Spark Structured Streaming. It uses January 15, 2024 from the local Phase 3 `data/analytical/trip_features/` Parquet. Preparation selects `is_demand_eligible` trips and keeps `tpep_pickup_datetime` (NYC local `TIMESTAMP_NTZ`) and `PULocationID` (`BIGINT`). The replay uses real historical pickups to simulate a live feed.
 
-The project plans to use Spark Structured Streaming with a historical subset of TLC records emitted incrementally to simulate arriving taxi events.
+Run from the repository root in the project’s Ubuntu/WSL environment after `uv sync`. Both local Phase 3 analytical datasets are required for the full demo, including verification.
 
-The streaming implementation will be developed after the core batch and analytical pipeline is working.
+1. Prepare one Parquet file for each pickup hour.
 
-The project will not claim that historical TLC records constitute a true real-time NYC taxi feed.
+   ```bash
+   uv run python scripts/07_prepare_stream_data.py
+   ```
 
+2. Start the streaming consumer in one terminal.
+
+   ```bash
+   uv run python scripts/09_run_streaming.py
+   ```
+
+3. In a second terminal, publish one file at a time in pickup-hour order.
+
+   ```bash
+   uv run python scripts/08_stream_producer.py --delay 3
+   ```
+
+   The producer copies into a hidden temporary file in the inbox and renames it when the copy is complete. Run one producer and one consumer per run directory. The producer skips identical files on restart.
+
+4. Once the producer finishes, stop the consumer with Ctrl+C. Drain any remaining files and check the saved output against the Phase 3 `zone_hour_demand` Parquet with the following command.
+
+   ```bash
+   uv run python scripts/09_run_streaming.py --drain --verify-day 2024-01-15
+   ```
+
+   The expected result is **77,033 pickups across 2,236 nonzero zone-hours**. Verification compares each zone-hour and checks for missing, extra, or duplicate rows. Run the same command again to demonstrate restart. The counts should match again with no new batch snapshots.
+
+Spark processes at most one file per micro-batch and assigns each record to a one-hour window using its pickup timestamp. Complete output mode saves the full aggregate after every processed batch, including the last hour. The snapshot at `data/streaming/demo/pickup_counts.parquet` contains `window_start`, `window_end`, `PULocationID`, and `pickup_count`. The checkpoint in the same run directory tracks read progress and aggregation state. This mode keeps all observed zone-hours in state and fits the bounded replay demo.
+
+Keep the inbox, checkpoint, and snapshot together to resume. To replay again from the beginning, pass the same new `--run-dir data/streaming/demo-2` to the producer and each consumer command. The prepared files can be reused. To prepare another date, pass `--day` and a new `--prepared` path to the preparation script and use the same prepared path in the producer. Generated files stay under the ignored `data/streaming/` directory.
 
 ## Machine Learning
 
@@ -909,7 +936,7 @@ Both the full pipeline and independent audit passed.
 Final analytical data folders are excluded from Git
 and must be reproduced or transferred separately.
 
-### Upcoming Phase 6 Streaming Workflow
+### Phase 6 Streaming Workflow
 
 ```text
 07_prepare_stream_data.py
@@ -921,7 +948,7 @@ and must be reproduced or transferred separately.
 09_run_streaming.py
 ```
 
-These scripts are planned Phase 6 work, not implemented functionality.
+See [Streaming Simulation](#streaming-simulation) for demo commands and the checkpoint restart procedure.
 
 ## Testing
 
@@ -974,11 +1001,11 @@ chronological split boundaries, excluded target-inclusive predictors, training-d
 
 The complete automated suite passed 18 tests on November 19, 2026.
 
-Streaming-specific validation remains planned for Phase 6.
+Phase 6 verification compares every saved zone-hour count with Phase 3 batch demand. The demo also checks that restarting from the same checkpoint leaves the saved snapshot unchanged.
 
 ## Results
 
-Phase 4 EDA and Phase 5 machine-learning results are available. Phase 5 team review and GitHub integration are pending, and the Phase 6 streaming implementation remains planned.
+Phase 4 EDA and Phase 5 machine-learning results are available. The Phase 6 streaming demo uses one day of eligible Yellow Taxi pickups and compares its output with the Phase 3 batch counts.
 
 ### Phase 1 Data-Engineering Results
 

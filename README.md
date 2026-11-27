@@ -401,8 +401,8 @@ Phase 1: raw acquisition and schema audit       COMPLETE
 Phase 2: cleaning and validation                COMPLETE
 Phase 3: analytical transformations             BUILT AND AUDITED
 Phase 4: EDA and travel-time analysis           COMPLETE AND INDEPENDENTLY VERIFIED
-Phase 5: Machine Learning                       IMPLEMENTED AND VALIDATED; TEAM REVIEW PENDING
-Phase 6: Structured Streaming                   IMPLEMENTED
+Phase 5: Machine Learning                       IMPLEMENTED AND VALIDATED
+Phase 6: Structured Streaming                   IMPLEMENTED AND INDEPENDENTLY VERIFIED
 Phase 7+: dashboard and final integration       PENDING
 ```
 
@@ -613,6 +613,20 @@ Run from the repository root in the project’s Ubuntu/WSL environment after `uv
 Spark processes at most one file per micro-batch and assigns each record to a one-hour window using its pickup timestamp. Complete output mode saves the full aggregate after every processed batch, including the last hour. The snapshot at `data/streaming/demo/pickup_counts.parquet` contains `window_start`, `window_end`, `PULocationID`, and `pickup_count`. The checkpoint in the same run directory tracks read progress and aggregation state. This mode keeps all observed zone-hours in state and fits the bounded replay demo.
 
 Keep the inbox, checkpoint, and snapshot together to resume. To replay again from the beginning, pass the same new `--run-dir data/streaming/demo-2` to the producer and each consumer command. The prepared files can be reused. To prepare another date, pass `--day` and a new `--prepared` path to the preparation script and use the same prepared path in the producer. Generated files stay under the ignored `data/streaming/` directory.
+
+### Phase 6 Independent Verification
+
+On November 27, 2026, Phone independently verified the Spark Structured Streaming implementation.
+
+The replay processed 24 hourly historical Parquet files for January 15, 2024.
+
+The saved streaming output matched Phase 3 batch demand: 77,033 pickups across 2,236 nonzero zone-hours.
+
+Repeating the verification using the same checkpoint succeeded without modifying the saved snapshot. Both verification executions exited successfully.
+
+See `docs/experiment_log.md` for the verification record.
+
+The replay is a historical streaming simulation, not a direct live NYC TLC data feed.
 
 ## Machine Learning
 

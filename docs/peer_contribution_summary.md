@@ -25,7 +25,7 @@
 | Phase 5 automated tests and validation | Implemented model-data tests and verified saved numerical outputs | Independent review pending |
 | Phase 5 experiment results and documentation | Prepared model results, findings, experiment records, and reproducibility documentation | Independent review pending |
 | Phase 5 integration and acceptance | Final documentation, review, and GitHub integration in progress | Independent acceptance pending |
-| Phase 6 Spark Structured Streaming | Planned integration support and independent validation review | Assigned primary implementation owner — not yet completed |
+| Phase 6 Spark Structured Streaming | Independently reproduced the historical replay, verified streaming counts against Phase 3 batch output, validated checkpoint restart, and reviewed integration | Implemented the historical replay preparation, producer, Spark Structured Streaming consumer, hourly pickup aggregation, checkpointing, and verification workflow |
 
 ## Collaboration
 
@@ -124,28 +124,29 @@ Final milestone acceptance requires:
 
 **Phase 5 handoff status:** Pending final independent review and GitHub integration.
 
-## Phase 6 Ownership — Spark Structured Streaming
+## Phase 6 — Spark Structured Streaming
 
 **Primary implementation owner:** Joey
 
-**Integration and validation reviewer:** Phone
+**Independent validation reviewer:** Phone
 
-Joey will primarily implement the planned Phase 6 Spark Structured Streaming simulation.
+Joey implemented a historical Yellow Taxi pickup replay using 24 hourly Parquet files from January 15, 2024. The producer publishes files incrementally, and Spark Structured Streaming aggregates pickup counts by zone and one-hour event-time window.
 
-His responsibilities will include:
+Phone independently reproduced the demonstration on November 26–27, 2026. The first and restart verifications both passed, matching the Phase 3 batch reference exactly:
 
-- Preparing a suitable historical taxi-data subset for streaming simulation.
-- Implementing a producer that emits historical records incrementally.
-- Implementing Spark Structured Streaming ingestion and processing.
-- Reusing compatible data-validation and feature-engineering logic from the existing batch pipeline.
-- Implementing pickup-zone and time-window aggregations.
-- Configuring streaming output and checkpoint storage.
-- Testing the streaming pipeline and verifying its outputs.
-- Documenting execution steps, results, limitations, and reproducibility.
+- 24 hourly replay files.
+- 2,236 nonzero zone-hour observations.
+- 77,033 recorded pickups.
+- Successful batch-versus-stream comparison.
+- Successful checkpoint restart.
+- Unchanged saved output checksum after restart.
+- 18 existing automated tests passed.
 
-Phone will provide integration support, independently review the implementation, and validate streaming outputs against the existing batch-processing definitions where applicable.
+The demonstration uses historical data rather than a real live NYC taxi feed. It is a bounded simulation using Spark Structured Streaming complete output mode.
 
-Phase 6 implementation and review will be recorded as completed only after the corresponding work and validation have actually occurred.
+Technical verification: PASSED.
+
+Final documentation and GitHub acceptance: tracked through the Phase 6 acceptance PR.
 
 ## Shared Understanding and Accountability
 
@@ -170,8 +171,8 @@ The contribution record will be updated as additional phases, technical reviews,
 
 - **Phases 0–3:** Implemented, validated, and peer-reviewed.
 - **Phase 4:** Implemented by Joey and independently verified by Phone.
-- **Phase 5:** Machine-learning implementation and full-data evaluation completed by Phone; final review and GitHub integration pending.
-- **Phase 6:** Spark Structured Streaming assigned primarily to Joey; implementation pending.
+- **Phase 5:** Machine-learning implementation and full-data evaluation completed by Phone; final review and GitHub completed.
+- **Phase 6:** Implemented by Joey; independently reproduced and technically validated by Phone on November 27, 2026. Final repository acceptance documentation in progress.
 - **Phase 7 and later:** Dashboard integration, final documentation, presentations, and submission validation remain pending.
 
 **Next team milestone:** Complete Phase 5 acceptance and coordinate the Phase 6 implementation handoff.

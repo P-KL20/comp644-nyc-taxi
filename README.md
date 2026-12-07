@@ -7,6 +7,38 @@ COMP 644 – Big Data
 - Phone Pyae Zaw
 - Joey Soliman
 
+## Quick Start
+
+Launch the dashboard from the repository root:
+
+```bash
+uv sync --locked
+uv run --locked streamlit run dashboard/app.py
+```
+
+Open the local URL displayed by Streamlit.
+
+The dashboard uses tracked analytical CSV files and figures. Downloading the full trip dataset is not required to view the saved results.
+
+The complete data processing, machine-learning, and streaming workflows are documented below.
+
+## Documentation
+
+| Topic | Documentation |
+|---|---|
+| Data schema | [Schema audit](docs/schema_audit.md) |
+| Data definitions | [Data dictionary](docs/data_dictionary.md) |
+| Cleaning methodology | [Cleaning decisions](docs/cleaning_decisions.md) |
+| Analytical datasets | [Analytical design](docs/phase3_analytical_design.md) |
+| Exploratory analysis | [EDA findings](docs/phase4_findings.md) |
+| Machine-learning methodology | [Evaluation protocol](docs/phase5_protocol.md) |
+| Machine-learning results | [Model findings](docs/phase5_findings.md) |
+| Dashboard | [Dashboard documentation](dashboard/README.md) |
+| Engineering decisions | [Decision log](docs/decision_log.md) |
+| Experimental evidence | [Experiment log](docs/experiment_log.md) |
+| Team contributions | [Contribution summary](docs/peer_contribution_summary.md) |
+| References | [Project references](docs/references.md) |
+
 ## Problem
 
 Taxi pickup activity and trip travel times vary across time and location in New York City.
@@ -31,41 +63,17 @@ How do time and pickup location relate to observed Yellow Taxi pickup demand and
   - Linear Regression
   - Random Forest Regression
 - Visualization: static analytical figures and a lightweight dashboard
-- Weather enrichment: optional/future work after the core pipeline is complete
+- Weather enrichment: outside the implemented project scope
 
 The project uses the term **demand** operationally to mean observed recorded Yellow Taxi pickups rather than total latent or unmet transportation demand.
 
 ## Architecture
 
-The current high-level architecture is:
+![NYC Taxi Data Processing Architecture](docs/architecture.png)
 
-```text
-NYC TLC Yellow Taxi Parquet
-        ↓
-Raw / Landing Storage
-        ↓
-PySpark Batch Ingestion
-        ↓
-Schema Validation
-        ↓
-Data Quality Validation
-        ↓
-Cleaning / Standardization
-        ↓
-Partitioned Curated Parquet
-        ↓
-Feature Engineering
-        ↓
-Taxi Zone Enrichment
-        ↓
-Analytical Datasets
-        ↓
-EDA / Travel-Time Analysis / Machine Learning
-```
+Spark performs large-scale ingestion, cleaning, validation, geographic enrichment, feature engineering, aggregation, and machine learning. The EDA workflow uses DuckDB to query both analytical Parquet datasets, with pandas, matplotlib, and seaborn used for smaller summaries and visualizations. K-Means uses both zone-hour demand and trip-level travel characteristics. Demand regression uses the zone-hour analytical dataset. Structured Streaming replays eligible historical pickups, while Streamlit presents precomputed analytical results.
 
 Phase 6 uses Spark Structured Streaming to simulate arriving taxi pickups by publishing a historical subset incrementally.
-
-The final architecture diagram will be added after the major analytical, modeling, and streaming components are implemented and verified.
 
 ## Dataset
 
@@ -128,7 +136,7 @@ Phase 1 verified the following raw-data inventory:
 - Yellow Taxi monthly files: 36
 - Raw period: January 2023 through December 2025
 - Raw size: 2,158,718,630 bytes
-- Human-readable raw size: approximately 2.1 GB
+- Raw data size: approximately 2.16 GB (2.01 GiB)
 - Raw trip rows: 128,202,548
 - Distinct raw schema variants: 3
 - Taxi Zone lookup rows: 265
@@ -161,85 +169,43 @@ comp644-nyc-taxi/
 ├── README.md
 ├── pyproject.toml
 ├── uv.lock
+├── requirements-eda.txt
 ├── .python-version
 ├── .gitignore
-│
-├── data/
-│   ├── raw/
-│   │   └── yellow/
-│   │       ├── 2023/
-│   │       ├── 2024/
-│   │       └── 2025/
-│   ├── reference/
-│   ├── curated/
-│   │   └── trips/
-│   ├── analytical/
-│   └── streaming/
-│       ├── staging/
-│       ├── input/
-│       ├── output/
-│       └── checkpoint/
-│
+├── dashboard/
+│   ├── app.py
+│   ├── README.md
+│   ├── assets/
+│   └── data/
+├── docs/
+├── notebooks/
+│   └── phase4_eda.ipynb
+├── scripts/
 ├── src/
 │   └── nyc_taxi/
-│       ├── __init__.py
-│       ├── config.py
-│       ├── spark.py
-│       ├── ingestion.py
-│       ├── validation.py
-│       ├── features.py
-│       ├── geography.py
-│       ├── aggregation.py
-│       ├── travel_analysis.py
-│       ├── clustering.py
-│       ├── demand_model.py
-│       └── streaming.py
-│
-├── scripts/
-│   ├── download_tlc_data.sh
-│   ├── 00_smoke_test.py
-│   ├── 01_inspect_raw_data.py
-│   ├── 02_build_curated.py
-│   ├── 03_build_aggregates.py
-|   ├── 03_audit_analytical.py
-│   ├── 04_run_eda.py
-│   ├── 05_run_clustering.py
-│   ├── 06_run_demand_models.py
-│   ├── 07_prepare_stream_data.py
-│   ├── 08_stream_producer.py
-│   └── 09_run_streaming.py
-│
-├── dashboard/
-│   └── app.py
-│
-├── tests/
-│   ├── test_features.py
-│   ├── test_validation.py
-│   ├── test_aggregation.py
-│   └── test_model_data.py
-│
-├── outputs/
-│   ├── figures/
-│   ├── tables/
-│   ├── models/
-│   └── logs/
-│
-└── docs/
-    ├── data_manifest.csv
-    ├── data_dictionary.md
-    ├── schema_audit.md
-    ├── cleaning_decisions.md
-    ├── phase2_quality_profile.csv
-    ├── phase2_monthly_counts.csv
-    ├── phase3_analytical_design.md
-    ├── phase3_to_phase4_handoff.md
-    ├── experiment_log.md
-    ├── decision_log.md
-    ├── peer_contribution_summary.md
-    └── references.md
+└── tests/
 ```
 
-Placeholder files for later phases should not be interpreted as implemented functionality.
+### Local Runtime Directories
+
+```text
+data/
+├── raw/
+├── reference/
+├── curated/
+├── analytical/
+└── streaming/
+
+outputs/
+├── figures/
+├── tables/
+├── models/
+└── logs/
+```
+
+Large datasets, generated models, streaming checkpoints, runtime logs, and virtual environments are maintained locally and excluded from Git.
+
+The tracked repository contains the reproducible implementation, supporting documentation, automated tests, and precomputed dashboard inputs.
 
 ## Environment Requirements
 
@@ -265,7 +231,7 @@ cd comp644-nyc-taxi
 ### 2. Synchronize Python Dependencies
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
 ### 3. Verify Java
@@ -366,45 +332,19 @@ Taxi Zone lookup rows: 265
 
 Phase 1 does not alter the raw files.
 
-## Batch Pipeline
+### Implemented Components
 
-The project batch pipeline is:
-
-```text
-NYC TLC Yellow Taxi Parquet
-        ↓
-Raw / Landing Storage
-        ↓
-PySpark Batch Ingestion
-        ↓
-Schema Validation
-        ↓
-Data Quality Validation
-        ↓
-Cleaning / Standardization
-        ↓
-Partitioned Curated Parquet
-        ↓
-Feature Engineering
-        ↓
-Taxi Zone Enrichment
-        ↓
-Analytical Datasets
-        ↓
-EDA / Travel-Time Analysis / Machine Learning
-```
-
-Current implementation status:
-
-```text
-Phase 1: raw acquisition and schema audit       COMPLETE
-Phase 2: cleaning and validation                COMPLETE
-Phase 3: analytical transformations             BUILT AND AUDITED
-Phase 4: EDA and travel-time analysis           COMPLETE AND INDEPENDENTLY VERIFIED
-Phase 5: Machine Learning                       IMPLEMENTED AND VALIDATED
-Phase 6: Structured Streaming                   IMPLEMENTED AND INDEPENDENTLY VERIFIED
-Phase 7+: dashboard and final integration       PENDING
-```
+| Component | Implementation |
+|---|---|
+| Data acquisition | NYC TLC monthly Parquet and Taxi Zone reference data |
+| Data preparation | PySpark schema harmonization, cleaning, validation, and deduplication |
+| Data storage | Partitioned curated and analytical Parquet |
+| Feature engineering | Temporal features, geographic enrichment, and historical window statistics |
+| Exploratory analysis | Temporal, geographic, and travel-time analysis |
+| Machine learning | K-Means, historical baseline, Linear Regression, and Random Forest |
+| Streaming | Spark Structured Streaming historical replay |
+| Visualization | Analytical figures and interactive Streamlit dashboard |
+| Validation | Automated tests and independent output reconciliation |
 
 Phase 2 converts all 36 source files into a canonical quality-annotated trip-level curated layer.
 
@@ -777,22 +717,80 @@ Detailed methodology, results, decisions, and limitations are documented in:
 - [Experiment Log](docs/experiment_log.md)
 - [Decision Log](docs/decision_log.md)
 
-Phase 5 modeling implementation and full-data evaluation have been completed. Final team review and GitHub integration are tracked separately before formal milestone acceptance.
+The machine-learning implementation and full-data evaluation are complete. The implementation was integrated into the shared repository through PR #5.
+
+Implementation ownership and independent review evidence are documented in [Team Contributions](docs/peer_contribution_summary.md).
 
 ## Visualization / Dashboard
 
-TBD.
+The project includes a lightweight Streamlit dashboard for presenting verified historical NYC Yellow Taxi analytical results.
 
-Planned candidate visualizations include:
+The dashboard uses previously generated aggregated CSV files, figures, and tracked machine-learning evaluation results.
 
-- taxi demand by hour,
-- day-of-week × hour demand heatmap,
-- taxi-zone demand map,
-- trip-duration distribution,
-- travel-time patterns,
-- taxi-zone cluster map,
-- model-performance comparison,
-- streaming simulation output.
+It does not load all trip-level records into pandas or rerun the Spark pipeline when a user opens the application.
+
+### Dashboard Sections
+
+1. Overview — data coverage and monthly pickup trends.
+2. Demand Patterns — hourly, weekday, monthly, and
+   geographic pickup summaries.
+3. Travel-Time — duration statistics, distance-band
+   comparisons, and outlier/sensitivity evidence.
+4. Machine Learning — K-Means clustering, MAE, and RMSE.
+5. Streaming Replay — historical Structured Streaming
+   demonstration and verification evidence.
+
+### Setup
+
+From the project root in WSL Ubuntu:
+
+```bash
+uv sync --locked
+```
+
+### Launch
+
+```bash
+uv run --locked streamlit run dashboard/app.py
+```
+
+Open the local URL printed by Streamlit.
+
+### Dashboard Inputs
+
+Small, tracked presentation datasets:
+
+- `dashboard/data/`
+- `dashboard/assets/`
+
+Existing Phase 5 evaluation outputs:
+
+- `docs/phase5_kmeans_scores.csv`
+- `docs/phase5_zone_clusters.csv`
+- `docs/phase5_cluster_summary.csv`
+- `docs/phase5_demand_metrics.csv`
+
+The original Phase 4 outputs are maintained under `outputs/tables/` and `outputs/figures/` in the local development environment.
+
+Because `outputs/` is excluded from Git, selected small exports are copied into `dashboard/data/` and `dashboard/assets/` for reproducible dashboard use.
+
+### Verification
+
+```bash
+uv run --locked pytest -q tests/test_dashboard_assets.py
+uv run --locked pytest -q
+```
+
+### Limitations
+
+- Demand represents recorded Yellow Taxi pickups.
+- Results are historical rather than live.
+- Full-period aggregate tables cannot support arbitrary filtering by year, borough, and hour simultaneously.
+- The streaming section describes a validated historical replay rather than displaying a direct live feed.
+- Clustering is descriptive, not a forecasting feature.
+- The historical baseline was selected using validation MAE.
+- Test results are reported without retrospective model selection.
+- The analysis does not identify causal effects of congestion-pricing policy changes.
 
 Actual figures from EDA:
 
@@ -810,39 +808,69 @@ Actual figures from EDA:
 The currently implemented workflow is:
 
 ```text
-download_tlc_data.sh
+NYC TLC Source Data
         |
         v
-01_inspect_raw_data.py
+Data Acquisition
         |
         v
-02_build_curated.py
+Raw Schema Audit
         |
         v
-03_build_aggregates.py
+Cleaning and Validation
         |
         v
-03_audit_analytical.py
+Partitioned Curated Parquet
         |
-        +---------------------+----------------------+
-        |                     |                      |
-        v                     v                      v
-04_run_eda.py       05_run_clustering.py   06_run_demand_models.py
+        v
+Spark Feature Engineering
+        |
+        v
+Validated Analytical Parquet
+        |
+        +---------------------+---------------------+
+        |                     |                     |
+        v                     v                     v
+Exploratory Analysis     Spark MLlib        Structured Streaming
+and Travel-Time          Clustering and     Historical Replay
+Analysis                 Demand Prediction
+        |                     |                     |
+        v                     v                     v
+Figures and Tables       Evaluation Results    Verified Counts
+        |                     |                     |
+        +---------------------+---------------------+
+                              |
+                              v
+                    Streamlit Dashboard
 ```
 
 ### Automated Tests
 
-The combined automated test suite contains 18 tests:
+The combined automated test suite contains 21 tests:
 
-- Phase 2: 5 validation tests.
-- Phase 3: 9 feature, geography, and aggregation tests.
-- Phase 5: 4 model-data and clustering tests.
+- Data validation: 5 tests.
+- Feature engineering, geography, and aggregation: 9 tests.
+- Model-data preparation and clustering: 4 tests.
+- Dashboard data integrity: 3 tests.
 
-Latest recorded full-suite execution: November 19, 2026.
+Run the suite from the repository root:
 
-**Result: 18 passed in 17.89 seconds.**
+```bash
+uv run --locked pytest -q
+```
 
-The earlier October 13 run of 14 tests remains historical Phase 3 verification evidence.
+Full-suite verification on December 6, 2026:
+
+- Result: 21 passed in 17.50 seconds.
+- Exit code: 0.
+- No pytest warnings reported.
+- Python source compilation completed successfully.
+
+The verified main environment uses Python 3.11, PySpark 4.2.0, pandas 2.3.3, and Streamlit 1.67.0.
+
+The earlier pandas 3.x compatibility warning was resolved by restricting the main environment to pandas 2.x.
+
+The exploratory analysis environment is managed separately through `requirements-eda.txt`.
 
 ### Phase 2 Representative Schema Validation
 
@@ -873,6 +901,8 @@ Partitions verified: 3
 ```
 
 ### Phase 2 Full Curated Build
+
+**Important:** This command rebuilds the curated dataset and replaces an existing curated output directory. Run it only when intentionally rebuilding the dataset. Preserve any existing validated outputs that are needed for reproducibility or comparison.
 
 Run:
 
@@ -1111,7 +1141,9 @@ Known limitations include:
 - Extremes were investigated during EDA and no new exclusions were adopted,
 - quality flags may overlap and should not be added as though they represented distinct records.
 
-Phase 4 and Phase 5 limitations are documented in their respective findings files. Additional streaming and integration limitations will be documented after those components are implemented and evaluated.
+Phase 4 and Phase 5 limitations are documented in their respective findings files. The streaming implementation is a bounded historical replay rather than a live production data feed. Its complete output mode retains aggregate state and is intended for the limited demonstration workload.
+
+The Streamlit dashboard presents precomputed analytical results and does not execute the underlying Spark pipeline on each interaction.
 
 ## Reproducibility
 
@@ -1147,7 +1179,7 @@ data/curated/trips/
 
 and can be independently reread with Spark.
 
-The repository progressively records:
+The repository documents:
 
 - environment requirements,
 - source-data acquisition,
@@ -1165,40 +1197,17 @@ The goal is for both team members to understand, reproduce, and defend the compl
 
 ## Team Contributions
 
-Phone implemented and validated Phases 0–3 and completed the Phase 5 machine-learning implementation and full-data experiments.
+- **Phone Pyae Zaw:** Data engineering, Spark processing, analytical datasets, machine learning, independent EDA and streaming validation, dashboard development, and technical integration.
 
-Joey implemented Phase 4 exploratory and travel-time analysis, which Phone independently reviewed.
+- **Joey Soliman:** Exploratory and travel-time analysis, visualizations, Structured Streaming implementation, and peer review of the data engineering pipeline.
 
-Joey is assigned primary ownership of Phase 6 Structured Streaming and will independently review the Phase 5 machine-learning implementation.
-
-Both members are expected to understand and defend the full system. Independent reviews and contribution evidence are maintained in `docs/peer_contribution_summary.md`.
-
-The concise contribution summary is available in:
-
-`docs/peer_contribution_summary.md`
-
-GitHub commits and pull requests provide additional implementation evidence.
-
-Peer reviews and future contributions will be recorded after they are actually completed.
+Detailed implementation ownership, independent validation, and collaboration evidence are documented in [Team Contributions](docs/peer_contribution_summary.md).
 
 ## References
 
-Project references are maintained in:
+Project data sources and technical references are documented in
+[docs/references.md](docs/references.md).
 
-```text
-docs/references.md
-```
-
-Current project references include official NYC TLC sources used for:
-
-- Yellow Taxi Trip Records,
-- Yellow Taxi data definitions,
-- Taxi Zone lookup data,
-- Taxi Zone geographic data.
-
-Relevant Apache Spark/PySpark, MLlib, Structured Streaming, visualization, and other technical references will be added when those components are actually used.
-
-Any external tutorial, post, or adapted code used during development must also be documented.
 ## Phase 4 EDA
 
 Spark builds and validates the analytical datasets. Phase 4 uses DuckDB to query those Parquet outputs locally, pandas for small summaries, and matplotlib/seaborn for figures. See the [explanatory notebook](notebooks/phase4_eda.ipynb) and [findings summary](docs/phase4_findings.md).

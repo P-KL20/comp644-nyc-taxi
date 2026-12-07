@@ -474,13 +474,12 @@ def main():
             )
 
         report = (
-            ROOT / "docs"
-            / (
-                "phase3_summary_sample.csv"
-                if args.sample
-                else "phase3_summary.csv"
-            )
+            ROOT / "outputs" / "tables" / "phase3_summary_sample.csv"
+            if args.sample
+            else ROOT / "docs" / "phase3_summary.csv"
         )
+
+        report.parent.mkdir(parents=True, exist_ok=True)
 
         with report.open(
             "w", newline="", encoding="utf-8"

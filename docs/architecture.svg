@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#66788a"/></marker></defs>
+<rect width="1600" height="980" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#14253d}.title{font-size:32px;font-weight:700}.subtitle{font-size:18px;fill:#526277}.head{font-size:20px;font-weight:700}.sub{font-size:16px;fill:#46556c}.section{font-size:17px;font-weight:700;fill:#42546b}.line{stroke:#66788a;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}</style>
+<text x="65" y="59" class="title">COMP 644 | NYC Yellow Taxi data architecture</text>
+<text x="65" y="91" class="subtitle">Verified batch processing, analytical output, ML, and simulated historical streaming | 2023–2025</text>
+<text x="65" y="142" class="section">BATCH INGESTION AND STORAGE</text>
+<rect x="64" y="163" width="260" height="115" rx="14" fill="#f1f6ff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="80" y="195" class="head">NYC TLC source</text>
+<text x="80" y="220" class="sub">36 monthly Yellow Taxi</text>
+<text x="80" y="244" class="sub">Parquet files</text>
+<rect x="366" y="163" width="250" height="115" rx="14" fill="#f1f6ff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="382" y="195" class="head">Raw Parquet</text>
+<text x="382" y="220" class="sub">Preserved unchanged</text>
+<rect x="660" y="163" width="300" height="115" rx="14" fill="#fff1d9" stroke="#b8c7d7" stroke-width="2"/>
+<text x="676" y="195" class="head">PySpark processing</text>
+<text x="676" y="220" class="sub">Schema + quality checks</text>
+<text x="676" y="244" class="sub">Exact deduplication</text>
+<rect x="1006" y="163" width="260" height="115" rx="14" fill="#f1f6ff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="1022" y="195" class="head">Curated Parquet</text>
+<text x="1022" y="220" class="sub">Source year/month</text>
+<text x="1022" y="244" class="sub">partitioning</text>
+<rect x="1304" y="163" width="230" height="115" rx="14" fill="#fff1d9" stroke="#b8c7d7" stroke-width="2"/>
+<text x="1320" y="195" class="head">Spark features</text>
+<text x="1320" y="220" class="sub">Time, duration, speed</text>
+<text x="1320" y="244" class="sub">TLC zone-lookup join</text>
+<path d="M324 220 H360" class="line"/>
+<path d="M616 220 H654" class="line"/>
+<path d="M960 220 H1000" class="line"/>
+<path d="M1266 220 H1298" class="line"/>
+<text x="65" y="363" class="section">PERSISTED ANALYTICAL LAYER</text>
+<rect x="250" y="391" width="490" height="126" rx="14" fill="#f1f6ff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="266" y="423" class="head">Trip features Parquet</text>
+<text x="266" y="448" class="sub">Individual recorded trips; travel eligibility</text>
+<text x="266" y="472" class="sub">Used for EDA and historical streaming replay</text>
+<rect x="840" y="391" width="510" height="126" rx="14" fill="#f1f6ff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="856" y="423" class="head">Zone-hour demand Parquet</text>
+<text x="856" y="448" class="sub">265 zones × calendar hours, including zero counts</text>
+<text x="856" y="472" class="sub">Spark grouped aggregates + historical windows</text>
+<path d="M1422 278 V337 H490 V385" class="line"/>
+<path d="M1422 278 V338 H1095 V385" class="line"/>
+<text x="65" y="607" class="section">ANALYTICS AND PRESENTATION</text>
+<rect x="66" y="637" width="340" height="150" rx="14" fill="#f2efff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="82" y="669" class="head">EDA + travel analysis</text>
+<text x="82" y="694" class="sub">Small summary CSVs</text>
+<text x="82" y="718" class="sub">Static charts / descriptive patterns</text>
+<rect x="430" y="637" width="340" height="150" rx="14" fill="#f2efff" stroke="#b8c7d7" stroke-width="2"/>
+<text x="446" y="669" class="head">Spark MLlib</text>
+<text x="446" y="694" class="sub">K-Means taxi-zone clusters</text>
+<text x="446" y="718" class="sub">Baseline, LR, RF; MAE / RMSE</text>
+<rect x="794" y="637" width="350" height="150" rx="14" fill="#e9f8f5" stroke="#b8c7d7" stroke-width="2"/>
+<text x="810" y="669" class="head">Structured Streaming</text>
+<text x="810" y="694" class="sub">24-file producer + historical replay</text>
+<text x="810" y="718" class="sub">Zone-hour counts + checkpoint</text>
+<rect x="1217" y="637" width="317" height="150" rx="14" fill="#e2f5e9" stroke="#b8c7d7" stroke-width="2"/>
+<text x="1233" y="669" class="head">Streamlit dashboard</text>
+<text x="1233" y="694" class="sub">Read-only saved CSVs and figures</text>
+<text x="1233" y="718" class="sub">Streaming verification summary</text>
+<path d="M490 517 V560 H236 V631" class="line"/>
+<path d="M1095 517 V548 H600 V631" class="line"/>
+<path d="M690 517 V541 H969 V631" class="line"/>
+<path d="M236 787 V811 H1260 V793" class="line"/>
+<path d="M600 787 V825 H1340 V793" class="line"/>
+<path d="M1144 714 H1211" class="line dash"/>
+<text x="65" y="900" class="sub">Heavy data processing stays in Spark. The dashboard reads tracked, precomputed small outputs; it is not a real-time feed.</text>
+<text x="65" y="930" class="sub">Yellow Taxi demand = recorded completed pickups, not unmet or latent transportation demand.</text>
+</svg>

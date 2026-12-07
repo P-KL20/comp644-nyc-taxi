@@ -146,7 +146,7 @@ records with nonpositive duration.
 
 Phase 2 does not impose an arbitrary maximum positive-duration threshold.
 
-The maximum observed positive/raw duration statistics contain extreme values, so positive extremes will be investigated during Phase 4 exploratory data analysis before any additional exclusion rule is considered.
+The maximum observed positive durations include extreme values. Subsequent exploratory analysis investigated these observations through diagnostic thresholds and sensitivity scenarios. No additional upper-duration exclusion rule was adopted.
 
 ## Distance Validation
 
@@ -168,7 +168,7 @@ A zero-distance record is not automatically removed because it may still represe
 
 Phase 2 does not impose an arbitrary maximum positive-distance threshold.
 
-Positive extreme distances will be investigated during Phase 4 exploratory data analysis.
+Positive extreme distances were investigated during exploratory data analysis. Additional distance restrictions were evaluated as sensitivity scenarios but were not adopted as new cleaning rules.
 
 ## Timestamp and Source-Month Validation
 
@@ -190,7 +190,7 @@ Final curated counts are:
 
 A source-month mismatch is retained and flagged rather than automatically removed.
 
-The source year/month fields describe the raw TLC file in which the record appeared. Later analytical time features will be derived from the actual pickup timestamp.
+The source year/month fields describe the raw TLC file in which the record appeared. Analytical time features are derived from the actual pickup timestamp.
 
 ## Location Validation
 
@@ -203,9 +203,7 @@ The final curated dataset contains:
 - invalid pickup LocationIDs: 0
 - invalid drop-off LocationIDs: 0
 
-Human-readable Taxi Zone, borough, and service-zone enrichment remains part of Phase 3.
-
-That later enrichment will be implemented separately so that the project retains a clear distinction between Phase 2 validation and Phase 3 analytical feature engineering.
+Human-readable Taxi Zone, borough, and service-zone enrichment is performed separately during analytical feature engineering, preserving the distinction between data validation and analytical transformation.
 
 ## Demand Eligibility
 

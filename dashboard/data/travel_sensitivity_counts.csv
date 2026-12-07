@@ -1,0 +1,4 @@
+scenario,condition,retained_trips,removed_trips,removed_pct
+Original eligible,TRUE,124713271,0,0.0
+Broad upper limits,trip_duration_minutes <= 1440 AND trip_distance <= 100 AND average_trip_speed_mph <= 100,124668795,44476,0.0356626040223097
+Narrower limits,trip_duration_minutes BETWEEN 1 AND 120 AND trip_distance <= 100 AND average_trip_speed_mph <= 80,124104505,608766,0.4881324939348275

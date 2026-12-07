@@ -24,7 +24,7 @@ def _finish_figure(fig, show):
 
 
 def connect_data(ROOT, *, display=_display_table, show=False):
-    """Step 1: Understand and verify the handoff."""
+    """Verify analytical dataset schemas and record counts."""
     ROOT = Path(ROOT).resolve()
     (ROOT / "outputs" / "tables").mkdir(parents=True, exist_ok=True)
     (ROOT / "outputs" / "figures").mkdir(parents=True, exist_ok=True)
@@ -54,14 +54,14 @@ def verify_demand(con, *, display=_display_table, show=False):
     display(verification)
     expected = {"zone_hours": 6970560, "total_pickups": 128202394, "zones": 265, "zero_pickup_hours": 3591988}
     for key, value in expected.items():
-        assert verification.loc[0, key] == value, f"Handoff mismatch: {key}"
+        assert verification.loc[0, key] == value, f"Analytical dataset mismatch: {key}"
 
     assert verification.loc[0, "first_hour"] == pd.Timestamp("2023-01-01 00:00:00"), "Unexpected first hour"
     assert verification.loc[0, "last_hour"] == pd.Timestamp("2025-12-31 23:00:00"), "Unexpected last hour"
     return verification
 
 def verify_trips(con, *, display=_display_table, show=False):
-    """Verify trip and eligibility totals against the Phase 3 handoff."""
+    """Verify trip and eligibility totals against validated counts."""
     trip_check = con.sql("""
     SELECT count(*) AS trips,
            count(*) FILTER (WHERE is_demand_eligible) AS demand_eligible,
@@ -69,7 +69,7 @@ def verify_trips(con, *, display=_display_table, show=False):
     FROM trip_features
     """).df()
     display(trip_check)
-    assert tuple(trip_check.iloc[0]) == (128202541, 128202394, 124713271), "Trip handoff mismatch"
+    assert tuple(trip_check.iloc[0]) == (128202541, 128202394, 124713271), "Trip count reconciliation mismatch"
     return trip_check
 
 def analyze_hourly(con, ROOT, verification, *, display=_display_table, show=False):
@@ -116,7 +116,7 @@ def analyze_hourly(con, ROOT, verification, *, display=_display_table, show=Fals
            title="NYC Yellow Taxi pickups by hour of day, 2023–2025",
            xticks=range(24), xlim=(-0.5, 23.5), ylim=(0, hourly.average_pickups.max() * 1.18))
     ax.yaxis.set_major_formatter(plt.matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
-    fig.text(0.5, 0.015, "Mean across 1,096 days; all 265 zones included. Source: Phase 3 zone-hour handoff.",
+    fig.text(0.5, 0.015, "Mean across 1,096 days; all 265 zones included. Source: validated zone-hour demand dataset.",
              ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
 

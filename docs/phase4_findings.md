@@ -4,7 +4,7 @@ Status: Phase 4 implementation completed. The command-line EDA runner was indepe
 
 ## Scope and reproducibility
 
-Phase 4 analyzes January 2023 through December 2025 using the Phase 3 analytical Parquet handoff. Spark produced the analytical datasets; DuckDB queries them locally, pandas holds the small summaries, and matplotlib/seaborn create the figures. DuckDB EDA does not demonstrate distributed execution.
+Phase 4 analyzes January 2023 through December 2025 using the validated analytical Parquet datasets. Spark produced the analytical datasets; DuckDB queries them locally, pandas holds the small summaries, and matplotlib/seaborn create the figures. DuckDB EDA does not demonstrate distributed execution.
 
 The inputs contain 128,202,541 trip rows and 6,970,560 zone-hours across 265 zones. Demand analysis counts 128,202,394 eligible recorded pickups, retaining 3,591,988 zero-pickup zone-hours. Travel analysis uses the existing `is_travel_eligible` flag, covering 124,713,271 trips.
 

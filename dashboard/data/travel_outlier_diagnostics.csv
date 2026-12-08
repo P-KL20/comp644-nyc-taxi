@@ -1,0 +1,8 @@
+criterion,condition,trips,share_of_eligible_pct
+duration_below_1_min,trip_duration_minutes < 1,474687,0.38062268449361736
+duration_above_120_min,trip_duration_minutes > 120,122458,0.09819163511475856
+duration_above_1440_min,trip_duration_minutes > 1440,563,0.00045143551723537105
+distance_above_100_miles,trip_distance > 100,5593,0.004484687118823144
+speed_above_80_mph,average_trip_speed_mph > 80,46192,0.037038560234700285
+speed_above_100_mph,average_trip_speed_mph > 100,42543,0.03411264868515877
+any_diagnostic,(trip_duration_minutes < 1) OR (trip_duration_minutes > 120) OR (trip_duration_minutes > 1440) OR (trip_distance > 100) OR (average_trip_speed_mph > 80) OR (average_trip_speed_mph > 100),608766,0.4881324939348275

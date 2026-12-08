@@ -7,7 +7,7 @@ COMP 644 — Big Data
 
 **Implementation owner:** Phone
 **Cross-reviewer:** Joey
-**Status:** Technical implementation and full-data validation complete; peer review and Phase 4 handoff pending.
+**Status:** Implementation and full-data validation completed. Both analytical datasets are used in the project's exploratory analysis, machine learning, and historical streaming workflow.
 
 ## 1. Purpose
 
@@ -215,10 +215,15 @@ different source months are combined correctly.
 
 ### 8.5 Evidence Locations
 
-Committed summary reports:
+Tracked full-data validation summary:
 
 - `docs/phase3_summary.csv`
-- `docs/phase3_summary_sample.csv`
+
+Generated sample validation summary, excluded from Git:
+
+- `outputs/tables/phase3_summary_sample.csv`
+
+Sample execution remains available for representative validation. The full-data summary records the completed 36-month analytical build.
 
 Source code:
 
@@ -262,10 +267,32 @@ Evidence:
 The evidence is retained locally because
 `outputs/` is excluded from Git.
 
-## 9. Downstream Usage
+## 9. Analytical Dataset Usage
 
-Phase 4 will use both analytical datasets for temporal, geographic, and travel-time analysis.
+The analytical layer provides two validated datasets for downstream analysis and modeling.
 
-The demand dataset will also support later chronological modeling. The trip-features dataset may support zone-level clustering and travel-related feature aggregation.
+| Dataset | Grain | Primary use |
+|---|---|---|
+| `trip_features` | One curated trip | Travel duration, trip distance, derived speed, geographic analysis, clustering features, and historical streaming replay |
+| `zone_hour_demand` | One reference zone and nominal calendar hour | Temporal demand analysis, clustering features, historical demand statistics, and demand prediction |
 
-Any additional outlier exclusions or altered eligibility rules must be documented, tested, and reviewed by both team members.
+Exploratory analysis uses both analytical datasets.
+
+Travel-time and speed analysis use records marked `is_travel_eligible`.
+
+Observed demand represents eligible recorded Yellow Taxi pickups rather than unmet transportation demand.
+
+Zero-pickup zone-hours are explicitly represented.
+
+The current-inclusive `trailing_24h_mean` is excluded from same-hour demand prediction. The prediction implementation uses strictly historical demand windows.
+
+Timezone-naive timestamps are interpreted using nominal calendar-hour labels, with daylight-saving limitations.
+
+Observed full-build storage sizes on October 13, 2026:
+
+- Trip features: approximately 3.9 GB.
+- Zone-hour demand: approximately 31 MB.
+
+Large analytical datasets are stored locally and excluded from Git. Reproduction instructions are provided in the [root README](../README.md).
+
+Additional exclusions or changes to eligibility rules require documented justification and validation.

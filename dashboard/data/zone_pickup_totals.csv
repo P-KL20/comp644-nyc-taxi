@@ -1,0 +1,266 @@
+PULocationID,calendar_hours,total_pickups,LocationID,Borough,Zone,service_zone,zone_label,borough_category,pickup_share_pct
+132,26304,6044717.0,132,Queens,JFK Airport,Airports,JFK Airport,Queens,4.714979815431528
+237,26304,5832791.0,237,Manhattan,Upper East Side South,Yellow Zone,Upper East Side South,Manhattan,4.549674009987676
+161,26304,5770397.0,161,Manhattan,Midtown Center,Yellow Zone,Midtown Center,Manhattan,4.50100565204734
+236,26304,5201285.0,236,Manhattan,Upper East Side North,Yellow Zone,Upper East Side North,Manhattan,4.057088824721947
+162,26304,4280772.0,162,Manhattan,Midtown East,Yellow Zone,Midtown East,Manhattan,3.3390733717499845
+186,26304,4210434.0,186,Manhattan,Penn Station/Madison Sq West,Yellow Zone,Penn Station/Madison Sq West,Manhattan,3.284208561659153
+230,26304,4178236.0,230,Manhattan,Times Sq/Theatre District,Yellow Zone,Times Sq/Theatre District,Manhattan,3.259093586037091
+142,26304,3958324.0,142,Manhattan,Lincoln Square East,Yellow Zone,Lincoln Square East,Manhattan,3.0875585677440625
+138,26304,3892089.0,138,Queens,LaGuardia Airport,Airports,LaGuardia Airport,Queens,3.0358941659076977
+170,26304,3602639.0,170,Manhattan,Murray Hill,Yellow Zone,Murray Hill,Manhattan,2.8101183508320444
+163,26304,3518512.0,163,Manhattan,Midtown North,Yellow Zone,Midtown North,Manhattan,2.7444978913576294
+234,26304,3427977.0,234,Manhattan,Union Sq,Yellow Zone,Union Sq,Manhattan,2.6738790852844763
+239,26304,3423405.0,239,Manhattan,Upper West Side South,Yellow Zone,Upper West Side South,Manhattan,2.6703128492280728
+68,26304,3365976.0,68,Manhattan,East Chelsea,Yellow Zone,East Chelsea,Manhattan,2.6255172738817967
+48,26304,3214487.0,48,Manhattan,Clinton East,Yellow Zone,Clinton East,Manhattan,2.5073533338230796
+79,26304,3080780.0,79,Manhattan,East Village,Yellow Zone,East Village,Manhattan,2.4030596495725347
+141,26304,2865370.0,141,Manhattan,Lenox Hill West,Yellow Zone,Lenox Hill West,Manhattan,2.2350362661714414
+249,26304,2864984.0,249,Manhattan,West Village,Yellow Zone,West Village,Manhattan,2.2347351797502313
+164,26304,2863868.0,164,Manhattan,Midtown South,Yellow Zone,Midtown South,Manhattan,2.233864681185283
+107,26304,2550593.0,107,Manhattan,Gramercy,Yellow Zone,Gramercy,Manhattan,1.9895049697745895
+140,26304,2477322.0,140,Manhattan,Lenox Hill East,Yellow Zone,Lenox Hill East,Manhattan,1.9323523708925436
+238,26304,2396590.0,238,Manhattan,Upper West Side North,Yellow Zone,Upper West Side North,Manhattan,1.869380067894832
+263,26304,2350973.0,263,Manhattan,Yorkville West,Yellow Zone,Yorkville West,Manhattan,1.8337980490442323
+246,26304,2248182.0,246,Manhattan,West Chelsea/Hudson Yards,Yellow Zone,West Chelsea/Hudson Yards,Manhattan,1.7536193590893474
+229,26304,2198399.0,229,Manhattan,Sutton Place/Turtle Bay North,Yellow Zone,Sutton Place/Turtle Bay North,Manhattan,1.7147877909362597
+90,26304,2010136.0,90,Manhattan,Flatiron,Yellow Zone,Flatiron,Manhattan,1.5679395191325367
+100,26304,1941830.0,100,Manhattan,Garment District,Yellow Zone,Garment District,Manhattan,1.5146597028445505
+43,26304,1917924.0,43,Manhattan,Central Park,Yellow Zone,Central Park,Manhattan,1.4960126251620542
+114,26304,1816606.0,114,Manhattan,Greenwich Village South,Yellow Zone,Greenwich Village South,Manhattan,1.4169828997109055
+113,26304,1788742.0,113,Manhattan,Greenwich Village North,Yellow Zone,Greenwich Village North,Manhattan,1.395248516186055
+231,26304,1754350.0,231,Manhattan,TriBeCa/Civic Center,Yellow Zone,TriBeCa/Civic Center,Manhattan,1.3684221840662352
+262,26304,1715100.0,262,Manhattan,Yorkville East,Yellow Zone,Yorkville East,Manhattan,1.3378065311323282
+233,26304,1478802.0,233,Manhattan,UN/Turtle Bay South,Yellow Zone,UN/Turtle Bay South,Manhattan,1.1534901602539498
+148,26304,1455524.0,148,Manhattan,Lower East Side,Yellow Zone,Lower East Side,Manhattan,1.1353329330183959
+143,26304,1412584.0,143,Manhattan,Lincoln Square West,Yellow Zone,Lincoln Square West,Manhattan,1.101839018700384
+137,26304,1388199.0,137,Manhattan,Kips Bay,Yellow Zone,Kips Bay,Manhattan,1.0828183130495987
+144,26304,1315741.0,144,Manhattan,Little Italy/NoLiTa,Yellow Zone,Little Italy/NoLiTa,Manhattan,1.0262998676920183
+158,26304,1249068.0,158,Manhattan,Meatpacking/West Village West,Yellow Zone,Meatpacking/West Village West,Manhattan,0.9742938185694099
+211,26304,1046833.0,211,Manhattan,SoHo,Yellow Zone,SoHo,Manhattan,0.8165471543378511
+151,26304,1006192.0,151,Manhattan,Manhattan Valley,Yellow Zone,Manhattan Valley,Manhattan,0.7848464982642992
+75,26304,845111.0,75,Manhattan,East Harlem South,Boro Zone,East Harlem South,Manhattan,0.6592006386401802
+50,26304,836129.0,50,Manhattan,Clinton West,Yellow Zone,Clinton West,Manhattan,0.6521945292222858
+13,26304,786944.0,13,Manhattan,Battery Park City,Yellow Zone,Battery Park City,Manhattan,0.6138294110170829
+87,26304,782920.0,87,Manhattan,Financial District North,Yellow Zone,Financial District North,Manhattan,0.6106906240768015
+261,26304,668753.0,261,Manhattan,World Trade Center,Yellow Zone,World Trade Center,Manhattan,0.5216384648792128
+166,26304,654322.0,166,Manhattan,Morningside Heights,Boro Zone,Morningside Heights,Manhattan,0.5103820448157934
+125,26304,645056.0,125,Manhattan,Hudson Sq,Yellow Zone,Hudson Sq,Manhattan,0.5031544106734855
+264,26304,559800.0,264,Unknown,,,Unknown (ID 264),Unknown,0.43665331241786326
+70,26304,468845.0,70,Queens,East Elmhurst,Boro Zone,East Elmhurst,Queens,0.36570689935790124
+41,26304,423655.0,41,Manhattan,Central Harlem,Boro Zone,Central Harlem,Manhattan,0.3304579476105571
+88,26304,406178.0,88,Manhattan,Financial District South,Yellow Zone,Financial District South,Manhattan,0.3168255968761395
+74,26304,380071.0,74,Manhattan,East Harlem North,Boro Zone,East Harlem North,Manhattan,0.29646170257943855
+24,26304,337505.0,24,Manhattan,Bloomingdale,Yellow Zone,Bloomingdale,Manhattan,0.2632595144830135
+4,26304,276774.0,4,Manhattan,Alphabet City,Yellow Zone,Alphabet City,Manhattan,0.2158883242071127
+209,26304,271892.0,209,Manhattan,Seaport,Yellow Zone,Seaport,Manhattan,0.21208028299377935
+232,26304,243031.0,232,Manhattan,Two Bridges/Seward Park,Yellow Zone,Two Bridges/Seward Park,Manhattan,0.1895682228835758
+42,26304,241259.0,42,Manhattan,Central Harlem North,Boro Zone,Central Harlem North,Manhattan,0.18818603340589724
+45,26304,226233.0,45,Manhattan,Chinatown,Yellow Zone,Chinatown,Manhattan,0.17646550344449885
+224,26304,218795.0,224,Manhattan,Stuy Town/Peter Cooper Village,Yellow Zone,Stuy Town/Peter Cooper Village,Manhattan,0.17066373971144408
+145,26304,185454.0,145,Queens,Long Island City/Hunters Point,Boro Zone,Long Island City/Hunters Point,Queens,0.1446572050752812
+244,26304,161344.0,244,Manhattan,Washington Heights South,Boro Zone,Washington Heights South,Manhattan,0.12585100399919208
+116,26304,158956.0,116,Manhattan,Hamilton Heights,Boro Zone,Hamilton Heights,Manhattan,0.12398832427419414
+226,26304,156036.0,226,Queens,Sunnyside,Boro Zone,Sunnyside,Queens,0.1217106756992385
+255,26304,150998.0,255,Brooklyn,Williamsburg (North Side),Boro Zone,Williamsburg (North Side),Brooklyn,0.11778095189080479
+7,26304,147610.0,7,Queens,Astoria,Boro Zone,Astoria,Queens,0.11513825553054804
+65,26304,122697.0,65,Brooklyn,Downtown Brooklyn/MetroTech,Boro Zone,Downtown Brooklyn/MetroTech,Brooklyn,0.09570570109634614
+61,26304,121219.0,61,Brooklyn,Crown Heights North,Boro Zone,Crown Heights North,Brooklyn,0.09455283650943366
+152,26304,117834.0,152,Manhattan,Manhattanville,Boro Zone,Manhattanville,Manhattan,0.09191248019908271
+256,26304,113722.0,256,Brooklyn,Williamsburg (South Side),Boro Zone,Williamsburg (South Side),Brooklyn,0.08870505179489863
+33,26304,113687.0,33,Brooklyn,Brooklyn Heights,Boro Zone,Brooklyn Heights,Brooklyn,0.08867775121266457
+97,26304,105088.0,97,Brooklyn,Fort Greene,Boro Zone,Fort Greene,Brooklyn,0.08197038816607434
+25,26304,96935.0,25,Brooklyn,Boerum Hill,Boro Zone,Boerum Hill,Brooklyn,0.07561091253880953
+66,26304,95778.0,66,Brooklyn,DUMBO/Vinegar Hill,Boro Zone,DUMBO/Vinegar Hill,Brooklyn,0.07470843329181513
+112,26304,95271.0,112,Brooklyn,Greenpoint,Boro Zone,Greenpoint,Brooklyn,0.07431296485773893
+80,26304,93504.0,80,Brooklyn,East Williamsburg,Boro Zone,East Williamsburg,Brooklyn,0.07293467546323668
+181,26304,92652.0,181,Brooklyn,Park Slope,Boro Zone,Park Slope,Brooklyn,0.0722701012899962
+37,26304,89620.0,37,Brooklyn,Bushwick South,Boro Zone,Bushwick South,Brooklyn,0.06990509085189157
+193,26304,89083.0,193,Queens,Queensbridge/Ravenswood,Boro Zone,Queensbridge/Ravenswood,Queens,0.06948622191875761
+146,26304,87695.0,146,Queens,Long Island City/Queens Plaza,Boro Zone,Long Island City/Queens Plaza,Queens,0.06840355882901844
+76,26304,82656.0,76,Brooklyn,East New York,Boro Zone,East New York,Brooklyn,0.06447305500394945
+129,26304,82449.0,129,Queens,Jackson Heights,Boro Zone,Jackson Heights,Queens,0.0643115915604509
+265,26304,76658.0,265,,Outside of NYC,,Outside of NYC,Outside of NYC,0.05979451522566732
+130,26304,75010.0,130,Queens,Jamaica,Boro Zone,Jamaica,Queens,0.05850904781076085
+188,26304,73393.0,188,Brooklyn,Prospect-Lefferts Gardens,Boro Zone,Prospect-Lefferts Gardens,Brooklyn,0.05724776091154741
+225,26304,70707.0,225,Brooklyn,Stuyvesant Heights,Boro Zone,Stuyvesant Heights,Brooklyn,0.05515263622924233
+89,26304,68326.0,89,Brooklyn,Flatbush/Ditmas Park,Boro Zone,Flatbush/Ditmas Park,Brooklyn,0.053295416620691184
+17,26304,67823.0,17,Brooklyn,Bedford,Boro Zone,Bedford,Brooklyn,0.05290306825315602
+216,26304,65734.0,216,Queens,South Ozone Park,Boro Zone,South Ozone Park,Queens,0.05127361350210043
+243,26304,62878.0,243,Manhattan,Washington Heights North,Boro Zone,Washington Heights North,Manhattan,0.04904588599180137
+49,26304,62674.0,49,Brooklyn,Clinton Hill,Boro Zone,Clinton Hill,Brooklyn,0.04888676259820858
+260,26304,57667.0,260,Queens,Woodside,Boro Zone,Woodside,Queens,0.04498121930546788
+39,26304,57529.0,39,Brooklyn,Canarsie,Boro Zone,Canarsie,Brooklyn,0.04487357700980217
+36,26304,57106.0,36,Brooklyn,Bushwick North,Boro Zone,Bushwick North,Brooklyn,0.04454362997308771
+93,26304,56301.0,93,Queens,Flushing Meadows-Corona Park,Boro Zone,Flushing Meadows-Corona Park,Queens,0.04391571658170439
+179,26304,53669.0,179,Queens,Old Astoria,Boro Zone,Old Astoria,Queens,0.041862712797703296
+168,26304,52600.0,168,Bronx,Mott Haven/Port Morris,Boro Zone,Mott Haven/Port Morris,Bronx,0.04102887501461166
+10,26304,51900.0,10,Queens,Baisley Park,Boro Zone,Baisley Park,Queens,0.04048286336993052
+12,26304,51880.0,12,Manhattan,Battery Park,Yellow Zone,Battery Park,Manhattan,0.040467263037225344
+197,26304,50933.0,197,Queens,Richmond Hill,Boro Zone,Richmond Hill,Queens,0.03972858728363528
+223,26304,50754.0,223,Queens,Steinway,Boro Zone,Steinway,Queens,0.03958896430592396
+82,26304,50278.0,82,Queens,Elmhurst,Boro Zone,Elmhurst,Queens,0.039217676387540784
+95,26304,47790.0,95,Queens,Forest Hills,Boro Zone,Forest Hills,Queens,0.037276994999016946
+35,26304,46471.0,35,Brooklyn,Brownsville,Boro Zone,Brownsville,Brooklyn,0.03624815305711062
+72,26304,44092.0,72,Brooklyn,East Flatbush/Remsen Village,Boro Zone,East Flatbush/Remsen Village,Brooklyn,0.03439249348182999
+177,26304,41995.0,177,Brooklyn,Ocean Hill,Boro Zone,Ocean Hill,Brooklyn,0.03275679859769233
+91,26304,39599.0,91,Brooklyn,Flatlands,Boro Zone,Flatlands,Brooklyn,0.030887878739612303
+71,26304,38411.0,71,Brooklyn,East Flatbush/Farragut,Boro Zone,East Flatbush/Farragut,Brooklyn,0.029961218976924876
+62,26304,36082.0,62,Brooklyn,Crown Heights South,Boro Zone,Crown Heights South,Brooklyn,0.028144560233407185
+52,26304,35107.0,52,Brooklyn,Cobble Hill,Boro Zone,Cobble Hill,Brooklyn,0.027384044014029878
+189,26304,35029.0,189,Brooklyn,Prospect Heights,Boro Zone,Prospect Heights,Brooklyn,0.027323202716479693
+247,26304,33911.0,247,Bronx,West Concourse,Boro Zone,West Concourse,Bronx,0.02645114411826038
+228,26304,33907.0,228,Brooklyn,Sunset Park West,Boro Zone,Sunset Park West,Brooklyn,0.026448024051719345
+195,26304,33735.0,195,Brooklyn,Red Hook,Boro Zone,Red Hook,Brooklyn,0.026313861190454837
+215,26304,33388.0,215,Queens,South Jamaica,Boro Zone,South Jamaica,Queens,0.02604319541802004
+157,26304,32851.0,157,Queens,Maspeth,Boro Zone,Maspeth,Queens,0.02562432648488608
+40,26304,31334.0,40,Brooklyn,Carroll Gardens,Boro Zone,Carroll Gardens,Brooklyn,0.024441041249198513
+14,26304,31252.0,14,Brooklyn,Bay Ridge,Boro Zone,Bay Ridge,Brooklyn,0.024377079885107292
+198,26304,30975.0,198,Queens,Ridgewood,Boro Zone,Ridgewood,Queens,0.024161015277140614
+69,26304,28166.0,69,Bronx,East Concourse/Concourse Village,Boro Zone,East Concourse/Concourse Village,Bronx,0.021969948548698708
+85,26304,27317.0,85,Brooklyn,Erasmus,Boro Zone,Erasmus,Brooklyn,0.021307714425364006
+127,26304,27184.0,127,Manhattan,Inwood,Boro Zone,Inwood,Manhattan,0.02120397221287459
+159,26304,25347.0,159,Bronx,Melrose South,Boro Zone,Melrose South,Bronx,0.019771081653904215
+205,26304,24534.0,205,Queens,Saint Albans,Boro Zone,Saint Albans,Queens,0.019136928129438832
+28,26304,24338.0,28,Queens,Briarwood/Jamaica Hills,Boro Zone,Briarwood/Jamaica Hills,Queens,0.018984044868928112
+213,26304,24279.0,213,Bronx,Soundview/Castle Hill,Boro Zone,Soundview/Castle Hill,Bronx,0.018938023887447843
+51,26304,23743.0,51,Bronx,Co-Op City,Boro Zone,Co-Op City,Bronx,0.01851993497094914
+134,26304,23623.0,134,Queens,Kew Gardens,Boro Zone,Kew Gardens,Queens,0.018426332974718084
+219,26304,23516.0,219,Queens,Springfield Gardens South,Boro Zone,Springfield Gardens South,Queens,0.018342871194745397
+92,26304,22685.0,92,Queens,Flushing,Boro Zone,Flushing,Queens,0.017694677370845353
+55,26304,22651.0,55,Brooklyn,Coney Island,Boro Zone,Coney Island,Brooklyn,0.017668156805246554
+196,26304,21291.0,196,Queens,Rego Park,Boro Zone,Rego Park,Queens,0.016607334181294616
+63,26304,21152.0,63,Brooklyn,Cypress Hills,Boro Zone,Cypress Hills,Brooklyn,0.016498911868993646
+56,26304,21066.0,56,Queens,Corona,Boro Zone,Corona,Queens,0.016431830438361394
+77,26304,20994.0,77,Brooklyn,East New York/Pennsylvania Avenue,Boro Zone,East New York/Pennsylvania Avenue,Brooklyn,0.01637566924062276
+254,26304,20430.0,254,Bronx,Williamsbridge/Olinville,Boro Zone,Williamsbridge/Olinville,Bronx,0.015935739858336812
+106,26304,20288.0,106,Brooklyn,Gowanus,Boro Zone,Gowanus,Brooklyn,0.015824977496130065
+258,26304,19697.0,258,Queens,Woodhaven,Boro Zone,Woodhaven,Queens,0.015363987664692127
+235,26304,19511.0,235,Bronx,University Heights/Morris Heights,Boro Zone,University Heights/Morris Heights,Bronx,0.015218904570533995
+83,26304,19310.0,83,Queens,Elmhurst/Maspeth,Boro Zone,Elmhurst/Maspeth,Queens,0.01506212122684698
+191,26304,19156.0,191,Queens,Queens Village,Boro Zone,Queens Village,Queens,0.01494199866501713
+167,26304,19016.0,167,Bronx,Morrisania/Melrose,Boro Zone,Morrisania/Melrose,Bronx,0.0148327963360809
+218,26304,18970.0,218,Queens,Springfield Gardens North,Boro Zone,Springfield Gardens North,Queens,0.014796915570858996
+26,26304,18697.0,26,Brooklyn,Borough Park,Boro Zone,Borough Park,Brooklyn,0.014583971029433351
+182,26304,18690.0,182,Bronx,Parkchester,Boro Zone,Parkchester,Bronx,0.01457851091298654
+165,26304,17962.0,165,Brooklyn,Midwood,Boro Zone,Midwood,Brooklyn,0.01401065880251815
+155,26304,17926.0,155,Brooklyn,Marine Park/Mill Basin,Boro Zone,Marine Park/Mill Basin,Brooklyn,0.013982578203648833
+169,26304,17796.0,169,Bronx,Mount Hope,Boro Zone,Mount Hope,Bronx,0.013881176041065193
+222,26304,17793.0,222,Brooklyn,Starrett City,Boro Zone,Starrett City,Brooklyn,0.013878835991159416
+1,26304,17101.0,1,EWR,Newark Airport,EWR,Newark Airport,EWR,0.013339064479560342
+133,26304,16756.0,133,Brooklyn,Kensington,Boro Zone,Kensington,Brooklyn,0.013069958740396065
+78,26304,16516.0,78,Bronx,East Tremont,Boro Zone,East Tremont,Bronx,0.012882754747933958
+119,26304,16460.0,119,Bronx,Highbridge,Boro Zone,Highbridge,Bronx,0.012839073816359467
+210,26304,15952.0,210,Brooklyn,Sheepshead Bay,Boro Zone,Sheepshead Bay,Brooklyn,0.012442825365648008
+86,26304,15270.0,86,Queens,Far Rockaway,Boro Zone,Far Rockaway,Queens,0.011910854020401523
+18,26304,14775.0,18,Bronx,Bedford Park,Boro Zone,Bedford Park,Bronx,0.011524745785948427
+117,26304,14740.0,117,Queens,Hammels/Arverne,Boro Zone,Hammels/Arverne,Queens,0.01149744520371437
+242,26304,13854.0,242,Bronx,Van Nest/Morris Park,Boro Zone,Van Nest/Morris Park,Bronx,0.010806350464875094
+22,26304,13587.0,22,Brooklyn,Bensonhurst West,Boro Zone,Bensonhurst West,Brooklyn,0.010598086023261
+212,26304,13369.0,212,Bronx,Soundview/Bruckner,Boro Zone,Soundview/Bruckner,Bronx,0.010428042396774587
+241,26304,13227.0,241,Bronx,Van Cortlandt Village,Boro Zone,Van Cortlandt Village,Bronx,0.010317280034567841
+160,26304,13213.0,160,Queens,Middle Village,Boro Zone,Middle Village,Queens,0.010306359801674218
+217,26304,13185.0,217,Brooklyn,South Williamsburg,Boro Zone,South Williamsburg,Brooklyn,0.010284519335886973
+220,26304,13172.0,220,Bronx,Spuyten Duyvil/Kingsbridge,Boro Zone,Spuyten Duyvil/Kingsbridge,Bronx,0.01027437911962861
+47,26304,13145.0,47,Bronx,Claremont/Bathgate,Boro Zone,Claremont/Bathgate,Bronx,0.010253318670476621
+121,26304,13138.0,121,Queens,Hillcrest/Pomonok,Boro Zone,Hillcrest/Pomonok,Queens,0.01024785855402981
+131,26304,12824.0,131,Queens,Jamaica Estates,Boro Zone,Jamaica Estates,Queens,0.010002933330558555
+123,26304,12450.0,123,Brooklyn,Homecrest,Boro Zone,Homecrest,Brooklyn,0.009711207108971772
+248,26304,12407.0,248,Bronx,West Farms/Bronx River,Boro Zone,West Farms/Bronx River,Bronx,0.009677666393655644
+250,26304,12330.0,250,Bronx,Westchester Village/Unionport,Boro Zone,Westchester Village/Unionport,Bronx,0.009617605112740719
+34,26304,12256.0,34,Brooklyn,Brooklyn Navy Yard,Boro Zone,Brooklyn Navy Yard,Brooklyn,0.00955988388173157
+126,26304,12003.0,126,Bronx,Hunts Point,Boro Zone,Hunts Point,Bronx,0.009362539673011098
+174,26304,11983.0,174,Bronx,Norwood,Boro Zone,Norwood,Bronx,0.009346939340305923
+227,26304,11742.0,227,Brooklyn,Sunset Park East,Boro Zone,Sunset Park East,Brooklyn,0.009158955331208557
+135,26304,11378.0,135,Queens,Kew Gardens Hills,Boro Zone,Kew Gardens Hills,Queens,0.008875029275974363
+173,26304,11213.0,173,Queens,North Corona,Boro Zone,North Corona,Queens,0.008746326531156664
+259,26304,11200.0,259,Bronx,Woodlawn/Wakefield,Boro Zone,Woodlawn/Wakefield,Bronx,0.0087361863148983
+124,26304,11152.0,124,Queens,Howard Beach,Boro Zone,Howard Beach,Queens,0.008698745516405879
+208,26304,10954.0,208,Bronx,Schuylerville/Edgewater Park,Boro Zone,Schuylerville/Edgewater Park,Bronx,0.008544302222624641
+102,26304,10857.0,102,Queens,Glendale,Boro Zone,Glendale,Queens,0.00846864060900454
+81,26304,10851.0,81,Bronx,Eastchester,Boro Zone,Eastchester,Bronx,0.008463960509192988
+29,26304,10774.0,29,Brooklyn,Brighton Beach,Boro Zone,Brighton Beach,Brooklyn,0.00840389922827806
+202,26304,10610.0,202,Manhattan,Roosevelt Island,Boro Zone,Roosevelt Island,Manhattan,0.008275976500095622
+136,26304,10602.0,136,Bronx,Kingsbridge Heights,Boro Zone,Kingsbridge Heights,Bronx,0.008269736367013551
+257,26304,10474.0,257,Brooklyn,Windsor Terrace,Boro Zone,Windsor Terrace,Brooklyn,0.00816989423770043
+60,26304,10104.0,60,Bronx,Crotona Park East,Boro Zone,Crotona Park East,Bronx,0.007881288082654682
+207,26304,9974.0,207,Queens,Saint Michaels Cemetery/Woodside,Boro Zone,Saint Michaels Cemetery/Woodside,Queens,0.0077798859200710405
+203,26304,9797.0,203,Queens,Rosedale,Boro Zone,Rosedale,Queens,0.007641822975630237
+180,26304,9788.0,180,Queens,Ozone Park,Boro Zone,Ozone Park,Queens,0.007634802825912908
+149,26304,9662.0,149,Brooklyn,Madison,Boro Zone,Madison,Brooklyn,0.007536520729870302
+139,26304,9610.0,139,Queens,Laurelton,Boro Zone,Laurelton,Queens,0.007495959864836845
+147,26304,9575.0,147,Bronx,Longwood,Boro Zone,Longwood,Bronx,0.007468659282602788
+21,26304,9497.0,21,Brooklyn,Bensonhurst East,Boro Zone,Bensonhurst East,Brooklyn,0.007407817985052603
+32,26304,9394.0,32,Bronx,Bronxdale,Boro Zone,Bronxdale,Bronx,0.00732747627162095
+108,26304,8642.0,108,Brooklyn,Gravesend,Boro Zone,Gravesend,Brooklyn,0.006740903761906349
+20,26304,8528.0,20,Bronx,Belmont,Boro Zone,Belmont,Bronx,0.006651981865486849
+185,26304,8493.0,185,Bronx,Pelham Parkway,Boro Zone,Pelham Parkway,Bronx,0.006624681283252791
+38,26304,8280.0,38,Queens,Cambria Heights,Boro Zone,Cambria Heights,Queens,0.0064585377399426725
+67,26304,8146.0,67,Brooklyn,Dyker Heights,Boro Zone,Dyker Heights,Brooklyn,0.006354015510817996
+54,26304,7899.0,54,Brooklyn,Columbia Street,Boro Zone,Columbia Street,Brooklyn,0.006161351401909078
+200,26304,7898.0,200,Bronx,Riverdale/North Riverdale/Fieldston,Boro Zone,Riverdale/North Riverdale/Fieldston,Bronx,0.006160571385273819
+19,26304,7820.0,19,Queens,Bellerose,Boro Zone,Bellerose,Queens,0.006099730087723635
+122,26304,7736.0,122,Queens,Hollis,Boro Zone,Hollis,Queens,0.006034208690361898
+94,26304,7374.0,94,Bronx,Fordham South,Boro Zone,Fordham South,Bronx,0.0057518426683982205
+3,26304,7214.0,3,Bronx,Allerton/Pelham Gardens,Boro Zone,Allerton/Pelham Gardens,Bronx,0.005627040006756816
+190,26304,6742.0,190,Brooklyn,Prospect Park,Boro Zone,Prospect Park,Brooklyn,0.0052588721549146735
+53,26304,6193.0,53,Queens,College Point,Boro Zone,College Point,Queens,0.004830643022157605
+171,26304,6086.0,171,Queens,Murray Hill-Queens,Boro Zone,Murray Hill-Queens,Queens,0.004747181242184916
+194,26304,5964.0,194,Manhattan,Randalls Island,Yellow Zone,Randalls Island,Manhattan,0.004652019212683345
+150,26304,5758.0,150,Brooklyn,Manhattan Beach,Boro Zone,Manhattan Beach,Brooklyn,0.0044913357858200375
+16,26304,5506.0,16,Queens,Bayside,Boro Zone,Bayside,Queens,0.004294771593734825
+252,26304,5416.0,252,Queens,Whitestone,Boro Zone,Whitestone,Queens,0.004224570096561535
+11,26304,5407.0,11,Brooklyn,Bath Beach,Boro Zone,Bath Beach,Brooklyn,0.0042175499468442065
+101,26304,5151.0,101,Queens,Glen Oaks,Boro Zone,Glen Oaks,Queens,0.00401786568821796
+192,26304,5131.0,192,Queens,Queensboro Hill,Boro Zone,Queensboro Hill,Queens,0.004002265355512784
+201,26304,4971.0,201,Queens,Rockaway Park,Boro Zone,Rockaway Park,Queens,0.0038774626938713795
+98,26304,4790.0,98,Queens,Fresh Meadows,Boro Zone,Fresh Meadows,Queens,0.0037362796828895413
+178,26304,4527.0,178,Brooklyn,Ocean Parkway South,Boro Zone,Ocean Parkway South,Brooklyn,0.0035311353078164827
+183,26304,4282.0,183,Bronx,Pelham Bay,Boro Zone,Pelham Bay,Bronx,0.0033400312321780826
+175,26304,4153.0,175,Queens,Oakland Gardens,Boro Zone,Oakland Gardens,Queens,0.0032394090862297004
+9,26304,3475.0,9,Queens,Auburndale,Boro Zone,Auburndale,Queens,0.0027105578075242494
+153,26304,3388.0,153,Manhattan,Marble Hill,Boro Zone,Marble Hill,Manhattan,0.002642696360256736
+64,26304,3117.0,64,Queens,Douglaston,Boro Zone,Douglaston,Queens,0.0024313118521016074
+15,26304,3034.0,15,Queens,Bay Terrace/Fort Totten,Boro Zone,Bay Terrace/Fort Totten,Queens,0.0023665704713751287
+73,26304,2759.0,73,Queens,East Flushing,Boro Zone,East Flushing,Queens,0.0021520658966789653
+128,26304,2311.0,128,Manhattan,Inwood Hill Park,Boro Zone,Inwood Hill Park,Manhattan,0.0018026184440830333
+6,26304,2158.0,6,Staten Island,Arrochar/Fort Wadsworth,Boro Zone,Arrochar/Fort Wadsworth,Staten Island,0.0016832758988884404
+154,26304,1982.0,154,Brooklyn,Marine Park/Floyd Bennett Field,Boro Zone,Marine Park/Floyd Bennett Field,Brooklyn,0.0015459929710828957
+240,26304,1881.0,240,Bronx,Van Cortlandt Park,Boro Zone,Van Cortlandt Park,Bronx,0.0014672112909217593
+31,26304,1865.0,31,Bronx,Bronx Park,Boro Zone,Bronx Park,Bronx,0.0014547310247576188
+57,26304,1496.0,57,Queens,Corona,Boro Zone,Corona,Queens,0.00116690488634713
+120,26304,1479.0,120,Manhattan,Highbridge Park,Boro Zone,Highbridge Park,Manhattan,0.001153644603547731
+96,26304,1413.0,96,Queens,Forest Park/Highland Park,Boro Zone,Forest Park/Highland Park,Queens,0.0011021635056206517
+46,26304,1271.0,46,Bronx,City Island,Boro Zone,City Island,Bronx,0.0009914011434139054
+23,26304,1239.0,23,Staten Island,Bloomfield/Emerson Hill,Boro Zone,Bloomfield/Emerson Hill,Staten Island,0.0009664406110856245
+8,26304,1048.0,8,Queens,Astoria Park,Boro Zone,Astoria Park,Queens,0.0008174574337511981
+221,26304,961.0,221,Staten Island,Stapleton,Boro Zone,Stapleton,Staten Island,0.0007495959864836845
+184,26304,891.0,184,Bronx,Pelham Bay Park,Boro Zone,Pelham Bay Park,Bronx,0.0006949948220155702
+253,26304,868.0,253,Queens,Willets Point,Boro Zone,Willets Point,Queens,0.0006770544394046183
+58,26304,850.0,58,Bronx,Country Club,Boro Zone,Country Club,Bronx,0.0006630141399699603
+214,26304,819.0,214,Staten Island,South Beach/Dongan Hills,Boro Zone,South Beach/Dongan Hills,Staten Island,0.0006388336242769382
+27,26304,612.0,27,Queens,Breezy Point/Fort Tilden/Riis Beach,Boro Zone,Breezy Point/Fort Tilden/Riis Beach,Queens,0.0004773701807783714
+115,26304,528.0,115,Staten Island,Grymes Hill/Clifton,Boro Zone,Grymes Hill/Clifton,Staten Island,0.00041184878341663417
+118,26304,479.0,118,Staten Island,Heartland Village/Todt Hill,Boro Zone,Heartland Village/Todt Hill,Staten Island,0.0003736279682889541
+59,26304,444.0,59,Bronx,Crotona Park,Boro Zone,Crotona Park,Bronx,0.00034632738605489693
+5,26304,414.0,5,Staten Island,Arden Heights,Boro Zone,Arden Heights,Staten Island,0.0003229268869971336
+44,26304,405.0,44,Staten Island,Charleston/Tottenville,Boro Zone,Charleston/Tottenville,Staten Island,0.0003159067372798046
+30,26304,383.0,30,Queens,Broad Channel,Boro Zone,Broad Channel,Queens,0.00029874637130411155
+251,26304,366.0,251,Staten Island,Westerleigh,Boro Zone,Westerleigh,Staten Island,0.00028548608850471235
+172,26304,362.0,172,Staten Island,New Dorp/Midland Beach,Boro Zone,New Dorp/Midland Beach,Staten Island,0.00028236602196367723
+206,26304,294.0,206,Staten Island,Saint George/New Brighton,Boro Zone,Saint George/New Brighton,Staten Island,0.00022932489076608038
+111,26304,272.0,111,Brooklyn,Green-Wood Cemetery,Boro Zone,Green-Wood Cemetery,Brooklyn,0.0002121645247903873
+156,26304,265.0,156,Staten Island,Mariners Harbor,Boro Zone,Mariners Harbor,Staten Island,0.00020670440834357585
+245,26304,207.0,245,Staten Island,West Brighton,Boro Zone,West Brighton,Staten Island,0.0001614634434985668
+2,26304,166.0,2,Queens,Jamaica Bay,Boro Zone,Jamaica Bay,Queens,0.00012948276145295697
+109,26304,162.0,109,Staten Island,Great Kills,Boro Zone,Great Kills,Staten Island,0.00012636269491192185
+176,26304,157.0,176,Staten Island,Oakwood,Boro Zone,Oakwood,Staten Island,0.00012246261173562797
+187,26304,138.0,187,Staten Island,Port Richmond,Boro Zone,Port Richmond,Staten Island,0.0001076422956657112
+84,26304,66.0,84,Staten Island,Eltingville/Annadale/Prince's Bay,Boro Zone,Eltingville/Annadale/Prince's Bay,Staten Island,5.148109792707927e-05
+204,26304,66.0,204,Staten Island,Rossville/Woodrow,Boro Zone,Rossville/Woodrow,Staten Island,5.148109792707927e-05
+199,26304,56.0,199,Bronx,Rikers Island,Boro Zone,Rikers Island,Bronx,4.3680931574491506e-05
+99,26304,25.0,99,Staten Island,Freshkills Park,Boro Zone,Freshkills Park,Staten Island,1.9500415881469422e-05
+105,26304,21.0,105,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,Governor's Island/Ellis Island/Liberty Island,Manhattan,1.6380349340434312e-05
+110,26304,2.0,110,Staten Island,Great Kills Park,Boro Zone,Great Kills Park,Staten Island,1.5600332705175537e-06
+103,26304,0.0,103,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,Governor's Island/Ellis Island/Liberty Island,Manhattan,0.0
+104,26304,0.0,104,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,Governor's Island/Ellis Island/Liberty Island,Manhattan,0.0

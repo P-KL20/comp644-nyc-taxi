@@ -102,7 +102,7 @@ def main():
         if not args.skip_row_count_check and (
             audit["rows"], audit["pickups"], audit["zero_rows"]
         ) != (6970560, 128202394, 3591988):
-            raise AssertionError("Modeling input does not match verified Phase 3 handoff")
+            raise AssertionError("Modeling input does not match validated analytical counts")
         partitions = period_split(raw)
         for name, df in partitions.items():
             n = df.count()

@@ -3,7 +3,9 @@
 **Project:** NYC Taxi Demand & Travel-Time Analysis
 **Course:** COMP 644 — Big Data
 **Analysis period:** January 2023–December 2025
-**Status:** Implementation executed; final independent review and GitHub integration pending.
+**Status:** Implementation, experiment execution, saved-output validation, and GitHub integration completed.
+
+GitHub integration: PR #5, merged November 24, 2026. Independent technical review is recorded separately in `docs/peer_contribution_summary.md`.
 
 ## 1. Objective and Scope
 
@@ -200,12 +202,12 @@ The 5% Random Forest training sample is a computational constraint and may limit
 - `outputs/models/phase5_*`
 - `outputs/logs/phase5_*.log`
 
-On November 19, 2026, the full automated test suite passed 18 tests. An independent saved-output consistency audit passed, and the four saved Spark models were successfully deserialized in the WSL environment. The final 5% Random Forest execution log and saved metrics agree. Joey's independent technical review and GitHub integration remain pending.
+On November 19, 2026, the full automated test suite passed 18 tests. An independent saved-output consistency audit passed, and the four saved Spark models were successfully deserialized in the WSL environment. The final 5% Random Forest execution log and saved metrics agree.
 
-## 14. Team Review and Milestone Acceptance
+## 14. Implementation and Technical Verification
 
 **Implementation and experiment execution:** Phone.
 
-**Independent clustering interpretation, code review, and model-evaluation review:** Joey — pending documented acceptance.
+The machine-learning implementation was integrated into the shared repository through PR #5 on November 24, 2026. Independent peer-review evidence is maintained separately in the team contribution summary.
 
-**Phase 5 handoff status:** Implementation, experiments, saved-output checks, automated tests, and model-load verification completed. Independent peer review and GitHub merge pending.
+**Technical verification:** Implementation, experiments, saved-output checks, automated tests, model-load verification, and GitHub integration completed.

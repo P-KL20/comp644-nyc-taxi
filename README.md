@@ -79,7 +79,7 @@ Phase 6 uses Spark Structured Streaming to simulate arriving taxi pickups by pub
 
 Primary dataset:
 
-> NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records
+[NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
 
 Project period:
 
@@ -865,6 +865,15 @@ Full-suite verification on December 6, 2026:
 - Exit code: 0.
 - No pytest warnings reported.
 - Python source compilation completed successfully.
+
+Post-merge verification on December 7, 2026:
+
+- Integration commit: `70c7bf7`.
+- Result: 21 passed in 17.52 seconds.
+- Locked dependency synchronization completed successfully.
+- Streamlit dashboard launched successfully.
+- Local main branch synchronized with origin/main.
+- Working tree clean at verification.
 
 The verified main environment uses Python 3.11, PySpark 4.2.0, pandas 2.3.3, and Streamlit 1.67.0.
 

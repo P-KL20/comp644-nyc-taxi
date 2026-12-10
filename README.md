@@ -1273,3 +1273,5 @@ To reproduce the tables and figures without Jupyter:
 ```
 
 Both entry points use `src/nyc_taxi/travel_analysis.py`. Restart the notebook kernel after editing that module. The runner saves CSV tables under `outputs/tables/` and PNG figures under `outputs/figures/`, overwriting outputs with the same names. Data is read only; `.venv`, data, and generated outputs are excluded from Git. Approximate percentiles may vary slightly between runs. Candidate restrictions are sensitivity scenarios and have not been adopted as additional exclusions.
+
+The supplementary Pearson correlation and outlier sensitivity analysis is reproduced through Step 10.1 of `notebooks/phase4_eda.ipynb`, with verified results preserved in `docs/phase4_distance_duration_correlation.csv`.

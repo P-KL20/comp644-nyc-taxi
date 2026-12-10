@@ -18,7 +18,7 @@
 
 4. New York City Taxi & Limousine Commission. (n.d.). **Taxi Zone Geographic Data / Shapefile**. https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
 
-   Geographic boundary dataset used for Taxi Zone spatial analysis and visualization.
+   Geographic boundary dataset acquired as supporting reference material. The implemented geographic enrichment and pickup analysis use the Taxi Zone Lookup Table rather than shapefile geometry.
 
 The individual monthly Yellow Taxi source URLs, file sizes, row counts, and schema signatures are documented in [data_manifest.csv](data_manifest.csv).
 

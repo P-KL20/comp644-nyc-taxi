@@ -54,6 +54,27 @@ Evidence tables: `travel_distribution_summary.csv`, `travel_extreme_examples.csv
 
 Distance-band summaries show increasing median duration across ordinary bands. A full-range two-dimensional histogram retains every eligible trip and exposes anomalous distance-duration combinations. Its 60 mph reference is arithmetic guidance, not an exclusion rule.
 
+### Pearson correlation and outlier sensitivity
+
+Pearson correlation between recorded trip distance and duration was calculated using DuckDB over the validated `trip_features` analytical dataset.
+
+| Population | Eligible trips | Pearson r |
+|---|---:|---:|
+| Original travel-eligible population | 124,713,271 | 0.0036 |
+| Broad sensitivity limits | 124,668,795 | 0.3277 |
+
+The broad sensitivity scenario applies upper limits of 1,440 minutes for duration, 100 miles for distance, and 100 mph for derived speed. These combined restrictions exclude 44,476 trips (0.0357%).
+
+The full travel-eligible population exhibited virtually no linear correlation, whereas the sensitivity population exhibited a moderate positive linear correlation. Pearson r increased by approximately 0.3241, demonstrating that the measured linear relationship is sensitive to extreme observations and the combined restrictions.
+
+Because multiple restrictions were applied simultaneously, the comparison does not isolate the effect of any individual restriction or establish causation.
+
+All population-count, numerical-validity, and coefficient-range validation checks passed. The thresholds remain exploratory and were not adopted as additional cleaning rules or used to modify machine-learning inputs.
+
+Evidence: `outputs/tables/distance_duration_correlation.csv` and `docs/phase4_distance_duration_correlation.csv`.
+
+Reproduction: Step 10.1 of `notebooks/phase4_eda.ipynb`.
+
 The weekday comparison uses exploratory windows **07:00–10:00** and **16:00–19:00**, with all other weekday hours as the reference group. The morning window is a conventional exploratory choice; the PM window includes the observed 18:00 pickup maximum. Neither is an official congestion definition. Weekends are counted separately; holidays retain their calendar weekday. All comparisons retain the original travel-eligible baseline.
 
 | Distance band | AM median (min) | PM median (min) | Other weekday median (min) |
